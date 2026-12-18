@@ -96,11 +96,13 @@ h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;line-height:1.05;letter-sp
 /* certs */
 .certs{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
 .cert{aspect-ratio:4/3;border-radius:1.1rem;padding:0;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:.8rem;cursor:default;border:2px dashed var(--gb);background:var(--chip)}
-.cert.has{border:1px solid var(--gb);cursor:zoom-in;transition:transform .2s,border-color .2s}.cert.has:hover{transform:scale(1.04);border-color:var(--cyan)}
+.cert.has{border:1px solid var(--gb);cursor:zoom-in}.cert.has:hover{--s:1.05;border-color:var(--cyan)}
 .cert img{width:100%;height:100%;object-fit:cover}.cert b{display:block;font-size:1.5rem;color:var(--violet)}
 #lb{position:fixed;inset:0;background:#05020ce6;display:none;place-items:center;z-index:100;padding:1.5rem}
 #lb.on{display:grid}#lb img{max-width:min(94vw,1100px);max-height:88vh;border-radius:.8rem}
-#lb button{position:absolute;top:1rem;right:1.2rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#fff;font-size:1.1rem;cursor:pointer}
+#lb button{position:absolute;top:1rem;right:1.2rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#fff;color:#111;font-size:1.1rem;cursor:pointer}
+#lb .nv{top:50%;right:auto;left:1rem;transform:translateY(-50%);font-size:1.6rem;line-height:1}#lb .nv.r{left:auto;right:1rem}
+#lbc{position:absolute;bottom:1rem;left:0;right:0;text-align:center;color:#fff;font-size:.9rem}
 /* contact */
 .cg{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.25rem}
 .cl a{display:block;padding:.9rem 0;border-bottom:1px solid var(--gb)}.cl small{display:block;color:var(--mute);font-size:.78rem}
@@ -111,7 +113,9 @@ input:focus,textarea:focus{outline:none;border-color:var(--violet)}
 ::placeholder{color:var(--mute)}
 #msg{font-size:.9rem;min-height:1.4rem}
 footer{text-align:center;color:var(--mute);font-size:.85rem;padding:1rem 0 2.5rem}
-.rv{opacity:0;transform:translateY(24px);filter:blur(6px);transition:all .7s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;transform:none;filter:none}
+.rv{opacity:0;transform:translateY(24px);filter:blur(6px);transition:all .7s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;filter:none;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1))}.rv.in.done{transition:transform .15s ease-out,opacity .3s,border-color .2s}
+.photo,.stats>div,.cert{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .15s ease-out,border-color .2s;will-change:transform}
+.photo:hover,.stats>div:hover{--s:1.03}
 @media(max-width:860px){
 .hero,.cg,.g2,.g3{grid-template-columns:1fr}.certs{grid-template-columns:repeat(2,1fr)}.feat ul{grid-template-columns:1fr}
 #burger{display:block}.hm{display:none}
@@ -126,7 +130,6 @@ section{padding:4.5rem 0}}
 <header><nav class="glass">
  <a class="logo" href="#top"><b>NK</b><span class="fd hm">Namonarayanan K</span></a>
  <div class="links" id="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div>
- <a class="btn m s hm" id="rb1" href="resume.pdf" target="_blank" rel="noopener" download>Resume</a>
  <button class="ib" id="theme" aria-label="Switch light or dark mode" title="Light / dark">☀</button>
  <button class="ib" id="burger" aria-label="Open menu">☰</button>
 </nav></header>
@@ -143,7 +146,7 @@ section{padding:4.5rem 0}}
   <div class="cta">
    <a class="btn m" href="#projects">View my projects ↗</a>
    <a class="btn" href="#contact">Contact me</a>
-   <a class="btn" id="rb2" href="resume.pdf" target="_blank" rel="noopener" download>Download resume</a>
+   <a class="btn m" id="rb2" href="resume.pdf" target="_blank" rel="noopener">📄 Resume</a>
   </div>
  </div>
  <div class="right">
@@ -234,18 +237,18 @@ section{padding:4.5rem 0}}
 </div></section>
 </main>
 <footer>© <span id="yr"></span> Namonarayanan K</footer>
-<div id="lb" role="dialog" aria-label="Certificate preview"><button aria-label="Close">✕</button><img alt=""></div>
+<div id="lb" role="dialog" aria-label="Certificate preview"><button id="lbx" aria-label="Close">✕</button><button id="lbp" class="nv" aria-label="Previous">‹</button><button id="lbn" class="nv r" aria-label="Next">›</button><img alt=""><p id="lbc"></p></div>
 
 <script>
 /* ===== EDIT THESE ===== */
 const CONFIG={
- resumeUrl:"file:///C:/Users/hp/Downloads/resume.2/index.html",   // your resume file or link
+ resumeUrl:"resume.pdf",   // upload resume.pdf next to index.html in GitHub, or paste an online link (Google Drive etc). file:/// links do NOT work online
  github:"",                 // https://github.com/yourname
  linkedin:"",               // https://linkedin.com/in/yourname
  email:"namo15048@gmail.com",
  certificates:[             // add image paths, e.g. "certs/aws.jpg"
   {src:"BHARATH_IV.jpg",title:"IV at BSNL"},{src:"IOT4.0.jpg",title:"IOT4.0"},
-  {src:"IOT.jpg",title:"IOT"},{src:"JAVA.jpg",title:"Programming in java"},{src:"SIH.jpg",title:"SIH"},{src:"python1.jpg",title:"python1"},{src:"python2.jpg",title:"python2"},{src:"python3.jpg",title:"python3"},{src:"DS-1.jpg",title:"Data structure"},{src:"DS-2",title:"DS-2.jpg"},{src:"DBMS-1.jpg",title:"Data base management system"},{src:"DBMS-2.jpg",title:"Data base management system2"},{src:"DBMS-no sql.jpg",title:"no sql in data base"},{src:"SE.jpg",title:"software engineering and agile software developement"}]
+  {src:"IOT.jpg",title:"IOT"},{src:"JAVA.jpg",title:"Programming in java"},{src:"SIH.jpg",title:"SIH"},{src:"python1.jpg",title:"python1"},{src:"python2.jpg",title:"python2"},{src:"python3.jpg",title:"python3"},{src:"DS-1.jpg",title:"Data structure"},{src:"DS-2.jpg",title:"Data structure 2"},{src:"DBMS-1.jpg",title:"Data base management system"},{src:"DBMS-2.jpg",title:"Data base management system2"},{src:"DBMS-no sql.jpg",title:"no sql in data base"},{src:"SE.jpg",title:"software engineering and agile software developement"}]
 };
 const $=s=>document.querySelector(s),root=document.documentElement;
 /* theme toggle */
@@ -255,7 +258,7 @@ let sv=null;try{sv=localStorage.getItem('theme')}catch(e){}
 setTheme(sv||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
 tb.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
 /* links */
-$('#rb1').href=$('#rb2').href=CONFIG.resumeUrl;
+$('#rb2').href=CONFIG.resumeUrl;
 if(CONFIG.github){$('#gh').href=CONFIG.github;$('#gh').style.display='block'}
 if(CONFIG.linkedin){$('#li').href=CONFIG.linkedin;$('#li').style.display='block'}
 $('#yr').textContent=new Date().getFullYear();
@@ -273,21 +276,35 @@ let ri=0,ci=0,dl=false;
  ci+=dl?-1:1;setTimeout(t,dl?35:70)})();
 /* progress + reveal + count-up + glow */
 addEventListener('scroll',()=>{const h=root;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.1});
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');setTimeout(()=>x.target.classList.add('done'),800);io.unobserve(x.target)}}),{threshold:.1});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;let i=0;const iv=setInterval(()=>{el.textContent=++i;if(i>=n)clearInterval(iv)},350)});
-document.querySelectorAll('.glow').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)/r.width*100+'%');c.style.setProperty('--my',(e.clientY-r.top)/r.height*100+'%')}));
+/* 3D tilt: cards, photo, stats, certificates follow the cursor */
+const TILT='.glow,.photo,.stats>div,.cert.has';let tcur=null;
+const untilt=c=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')};
+document.addEventListener('pointermove',e=>{
+ if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ const c=e.target.closest&&e.target.closest(TILT);
+ if(tcur&&tcur!==c)untilt(tcur);tcur=c;if(!c)return;
+ const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,k=c.classList.contains('cert')?10:7;
+ c.style.setProperty('--rx',((.5-y)*2*k).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*2*k).toFixed(2)+'deg');
+ c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
+document.addEventListener('pointerleave',()=>{if(tcur)untilt(tcur);tcur=null});
 /* certificates + lightbox */
 const cw=$('#certs'),lb=$('#lb'),li=lb.querySelector('img');
-CONFIG.certificates.slice(0,5).forEach((c,i)=>{
+const shown=CONFIG.certificates.filter(c=>c.src);let cur=0;
+const openLb=i=>{cur=(i+shown.length)%shown.length;li.src=shown[cur].src;li.alt=shown[cur].title;$('#lbc').textContent=shown[cur].title+'  ·  '+(cur+1)+' / '+shown.length;lb.classList.add('on')};
+const slots=Math.max(CONFIG.certificates.length,5);
+Array.from({length:slots},(_,i)=>CONFIG.certificates[i]||{}).forEach((c,i)=>{
  const d=document.createElement('button');d.type='button';d.className='cert glass';
  if(c.src){d.classList.add('has');const im=new Image();im.alt=c.title;im.loading='lazy';im.src=c.src;d.appendChild(im);
   im.onerror=()=>{d.classList.remove('has');d.innerHTML='<div><b>+</b>Image not found</div>'};
-  d.onclick=()=>{li.src=c.src;li.alt=c.title;lb.classList.add('on')}}
+  d.onclick=()=>openLb(shown.indexOf(c))}
  else d.innerHTML='<div><b>+</b>Certificate '+(i+1)+'</div>';
  cw.appendChild(d)});
-lb.onclick=()=>lb.classList.remove('on');
-addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+lb.onclick=e=>{if(e.target===lb||e.target.id==='lbx')lb.classList.remove('on')};
+$('#lbp').onclick=e=>{e.stopPropagation();openLb(cur-1)};$('#lbn').onclick=e=>{e.stopPropagation();openLb(cur+1)};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')openLb(cur+1);if(e.key==='ArrowLeft')openLb(cur-1)});
 /* contact form -> email */
 $('#form').onsubmit=async e=>{
  e.preventDefault();const f=e.target,m=$('#msg'),b=$('#send');
