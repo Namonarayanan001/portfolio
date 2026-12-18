@@ -64,7 +64,8 @@ h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;line-height:1.05;letter-sp
 .right{animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .photo{width:100%;max-width:22rem;aspect-ratio:4/5;margin:0 auto 1.2rem;padding:.6rem;border-radius:2rem;position:relative;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;border-radius:1.5rem;display:block}
+/* FIXED: image is absolutely positioned so it always fills the frame */
+.photo img{position:absolute;inset:.6rem;width:calc(100% - 1.2rem);height:calc(100% - 1.2rem);object-fit:cover;object-position:center top;border-radius:1.5rem;display:none}
 .ph{position:absolute;inset:.6rem;border-radius:1.5rem;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:.85rem;background:repeating-linear-gradient(45deg,var(--chip),var(--chip) 12px,transparent 12px,transparent 24px)}
 .ph b{display:block;font-family:'Space Grotesk';font-size:3rem;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;max-width:22rem;margin:0 auto}
@@ -150,9 +151,9 @@ section{padding:4.5rem 0}}
   </div>
  </div>
  <div class="right">
-  <!-- PHOTO: save your picture as photo.jpg next to this file -->
-  <div class="photo glass"><div class="ph"><div><b>NK</b>Add your photo<br>photo.jpg</div></div>
-   <img src="pic1.jpg" alt="Namonarayanan K" onerror="this.style.display='none'" onload="this.previousElementSibling.style.display='none'"></div>
+  <!-- PHOTO: upload your picture (pic2.jpg / photo.jpg etc.) in the same folder as index.html -->
+  <div class="photo glass"><div class="ph"><div><b>NK</b>Add your photo</div></div>
+   <img id="pic2.jpg" alt="Namonarayanan K"></div>
   <div class="stats">
    <div class="glass"><b data-n="4">0</b><small>Projects built</small></div>
    <div class="glass"><b data-n="4">0</b><small>Core skills</small></div>
@@ -251,6 +252,20 @@ const CONFIG={
   {src:"IOT.jpg",title:"IOT"},{src:"JAVA.jpg",title:"Programming in java"},{src:"SIH.jpg",title:"SIH"},{src:"python1.jpg",title:"python1"},{src:"python2.jpg",title:"python2"},{src:"python3.jpg",title:"python3"},{src:"DS-1.jpg",title:"Data structure"},{src:"DS-2.jpg",title:"Data structure 2"},{src:"DBMS-1.jpg",title:"Data base management system"},{src:"DBMS-2.jpg",title:"Data base management system2"},{src:"DBMS-no sql.jpg",title:"no sql in data base"},{src:"SE.jpg",title:"software engineering and agile software developement"}]
 };
 const $=s=>document.querySelector(s),root=document.documentElement;
+
+/* profile photo: tries many file names until one loads */
+(function(){
+ const names=['pic2.jpg','pic2.jpeg','pic2.png','Pic2.jpg','Pic2.JPG','pic2.JPG','photo.jpg','photo.jpeg','photo.png','Photo.jpg','photo.JPG','profile.jpg','me.jpg'];
+ const im=$('#pf'),ph=document.querySelector('.ph');let i=0;
+ (function next(){
+  if(i>=names.length){console.warn('Photo not found in repo root');return}
+  const t=new Image();
+  t.onload=()=>{im.src=t.src;im.style.display='block';ph.style.display='none'};
+  t.onerror=()=>{i++;next()};
+  t.src=names[i]+'?v='+Date.now();
+ })();
+})();
+
 /* theme toggle */
 const tb=$('#theme');
 function setTheme(t){root.dataset.theme=t;tb.textContent=t==='dark'?'☀':'☾';try{localStorage.setItem('theme',t)}catch(e){}}
