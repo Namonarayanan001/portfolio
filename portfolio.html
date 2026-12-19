@@ -1,327 +1,133 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Namonarayanan K — ECE Student & Cloud Computing Enthusiast</title>
-<meta name="description" content="Explore projects, skills and cloud certifications. Open to cloud computing internships.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%238b7bff'/%3E%3Cstop offset='1' stop-color='%235ee9e0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2305060b'/%3E%3Crect x='6' y='6' width='52' height='52' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='41' font-family='Arial' font-size='24' font-weight='bold' text-anchor='middle' fill='%2305060b'%3ENK%3C/text%3E%3C/svg%3E">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{--ink:#05060b;--text:#e8eaf6;--mute:#94a3b8;--soft:#cbd5e1;--violet:#8b7bff;--cyan:#5ee9e0;--pink:#ff7ad9;--glass:linear-gradient(145deg,#ffffff17,#ffffff08);--gb:#ffffff1f;--chip:#ffffff0f;--field:#ffffff0d;--aur:.7;--on:#05060b;--nav:#0000004d}
-[data-theme=light]{--ink:#f5f4ff;--text:#1a1740;--mute:#5b5a7d;--soft:#3a3868;--violet:#6a55f5;--cyan:#0aa9a0;--pink:#d63fb0;--glass:linear-gradient(145deg,#ffffffcc,#ffffff88);--gb:#6a55f52e;--chip:#6a55f510;--field:#ffffffaa;--aur:.35;--on:#fff;--nav:#ffffffaa}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px;background:var(--ink)}
-body{font-family:Inter,system-ui,sans-serif;color:var(--text);line-height:1.6;overflow-x:hidden;transition:background .3s,color .3s}
-h1,h2,h3,.fd{font-family:'Space Grotesk',Inter,sans-serif}
-a{color:inherit;text-decoration:none}
-:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
-#bg{position:fixed;inset:0;z-index:-1;background:var(--ink);overflow:hidden}
-.au{position:absolute;border-radius:50%;filter:blur(80px);opacity:var(--aur)}
-.a1{width:34rem;height:34rem;left:-10rem;top:-10rem;background:var(--violet);animation:fa 18s ease-in-out infinite}
-.a2{width:32rem;height:32rem;right:-10rem;top:25%;background:var(--cyan);opacity:calc(var(--aur)*.65);animation:fb 22s ease-in-out infinite}
-.a3{width:30rem;height:30rem;left:25%;bottom:-10rem;background:var(--pink);opacity:calc(var(--aur)*.5);animation:fc 26s ease-in-out infinite}
-.grid-bg{position:absolute;inset:0;background-image:linear-gradient(var(--gb) 1px,#0000 1px),linear-gradient(90deg,var(--gb) 1px,#0000 1px);background-size:56px 56px;-webkit-mask-image:radial-gradient(at 50% 20%,#000 20%,#0000 70%);mask-image:radial-gradient(at 50% 20%,#000 20%,#0000 70%);opacity:.5}
-@keyframes fa{50%{transform:translate(60px,40px) scale(1.15)}}@keyframes fb{50%{transform:translate(-70px,50px) scale(1.1)}}@keyframes fc{50%{transform:translate(40px,-60px) scale(1.2)}}
-#bar{position:fixed;top:0;left:0;height:3px;width:0;z-index:90;background:linear-gradient(90deg,var(--violet),var(--cyan),var(--pink))}
-.glass{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(22px) saturate(160%);-webkit-backdrop-filter:blur(22px) saturate(160%);box-shadow:0 20px 50px -25px #0008,inset 0 1px #ffffff2e;position:relative;border-radius:1.5rem}
-.glow:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--mx,50%) var(--my,0%),#8b7bff38,transparent 60%)}
-.glow:hover:before{opacity:1}
-.gt{background:linear-gradient(95deg,#b7adff,#5ee9e0 55%,#ff9be6) 0 0/200%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 8s linear infinite}
-[data-theme=light] .gt{background-image:linear-gradient(95deg,#5a3fe0,#0aa9a0 55%,#d63fb0)}
-@keyframes sh{to{background-position:200%}}
-.chip{display:inline-flex;align-items:center;gap:.4rem;padding:.3rem .75rem;font-size:.75rem;border-radius:99px;background:var(--chip);border:1px solid var(--gb);color:var(--soft)}
-.wrap{max-width:72rem;margin:0 auto;padding:0 1.25rem}
-section{padding:6rem 0;position:relative}
-.eb{text-transform:uppercase;letter-spacing:.18em;font-size:.68rem;color:var(--cyan)}
-h2{font-size:clamp(1.9rem,5vw,3rem);line-height:1.15;letter-spacing:-.02em;margin:1rem 0 .8rem;font-weight:600}
-.sub{color:var(--mute);max-width:40rem;margin-bottom:3rem}
-/* nav */
-header{position:fixed;top:1rem;left:0;right:0;z-index:70;display:flex;justify-content:center;padding:0 1rem}
-nav{display:flex;align-items:center;gap:.4rem;width:100%;max-width:60rem;padding:.5rem .75rem;border-radius:99px;background:var(--nav)}
-.logo{display:flex;align-items:center;gap:.6rem;margin-right:auto;font-weight:500;font-size:.9rem}
-.logo b{width:2.25rem;height:2.25rem;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--violet),var(--cyan));color:var(--on);font-size:.85rem}
-.links{display:flex}.links a{padding:.5rem .9rem;border-radius:99px;font-size:.88rem;color:var(--mute)}
-.links a:hover{color:var(--text);background:var(--chip)}
-.ib{width:2.25rem;height:2.25rem;border-radius:50%;border:1px solid var(--gb);background:var(--chip);color:var(--text);cursor:pointer;font-size:1rem}
-.btn{display:inline-flex;align-items:center;gap:.5rem;padding:.75rem 1.4rem;border-radius:99px;font-weight:600;font-size:.9rem;border:1px solid var(--gb);background:var(--chip);color:var(--text);cursor:pointer;transition:transform .15s}
-.btn:hover{transform:scale(1.03)}
-.btn.m{background:linear-gradient(90deg,var(--violet),var(--cyan));color:var(--on);border:0;box-shadow:0 10px 40px -10px var(--violet)}
-.btn.s{padding:.5rem 1rem;font-size:.82rem}
-#bg2{display:none}#burger{display:none}
-/* hero */
-#top{min-height:100vh;display:flex;align-items:center;padding-top:8rem}
-.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:3rem;align-items:center;width:100%}
-.badge{border-color:#5ee9e04d;color:var(--cyan);background:#5ee9e01a}
-.badge i{width:8px;height:8px;border-radius:50%;background:var(--cyan);animation:pl 1.6s infinite}
-@keyframes pl{50%{opacity:.25}}
-h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;line-height:1.05;letter-spacing:-.025em;margin:.3rem 0}
-.role{font-size:clamp(1.3rem,3vw,1.9rem);min-height:2.4rem;color:var(--soft)}
-.role u{text-decoration:none;color:var(--cyan);animation:bl 1s step-end infinite}
-@keyframes bl{50%{opacity:0}}
-.lead{color:var(--mute);max-width:36rem;margin:1.2rem 0}
-.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
-.right{animation:bob 5s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(-8px)}}
-.photo{width:100%;max-width:22rem;aspect-ratio:4/5;margin:0 auto 1.2rem;padding:.6rem;border-radius:2rem;position:relative;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%;border-radius:1.5rem;display:block}
-.ph{position:absolute;inset:.6rem;border-radius:1.5rem;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:.85rem;background:repeating-linear-gradient(45deg,var(--chip),var(--chip) 12px,transparent 12px,transparent 24px)}
-.ph b{display:block;font-family:'Space Grotesk';font-size:3rem;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;max-width:22rem;margin:0 auto}
-.stats div{padding:.7rem .3rem;text-align:center;border-radius:1rem}
-.stats b{display:block;font-family:'Space Grotesk';font-size:1.25rem}
-.stats small{font-size:.62rem;color:var(--mute);line-height:1.2;display:block}
-.dash{stroke-dasharray:6 6;animation:df 1.2s linear infinite}@keyframes df{to{stroke-dashoffset:-24}}
-/* cards */
-.g{display:grid;gap:1.25rem}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}
-.card{padding:1.8rem}
-.card h3{font-size:1.2rem;font-weight:600}
-.card p{color:var(--mute);font-size:.95rem;margin-top:.3rem}
-.ico{width:3rem;height:3rem;border-radius:1rem;display:grid;place-items:center;font-size:1.3rem;margin-bottom:1rem;background:linear-gradient(135deg,#8b7bff66,#5ee9e04d)}
-.tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-.tl{border-left:1px solid var(--gb);margin-left:.5rem;padding-left:1.7rem}
-.tl div{position:relative;padding-bottom:1.5rem}.tl div:last-child{padding-bottom:0}
-.tl div:before{content:"";position:absolute;left:-2.15rem;top:.45rem;width:.6rem;height:.6rem;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px #5ee9e033}
-.tl small{color:var(--violet);font-weight:600;letter-spacing:.1em}.tl p{margin:0}.tl b{font-family:'Space Grotesk'}
-.mq{overflow:hidden;margin-top:3rem;-webkit-mask-image:linear-gradient(90deg,#0000,#000 12% 88%,#0000);mask-image:linear-gradient(90deg,#0000,#000 12% 88%,#0000)}
-.mq div{display:flex;gap:.8rem;width:max-content;animation:mq 32s linear infinite}
-.mq span{padding:.5rem 1.2rem;border-radius:99px;font-size:.88rem;color:var(--soft)}
-@keyframes mq{to{transform:translateX(-50%)}}
-.feat{grid-column:1/-1}.feat ul{display:grid;grid-template-columns:1fr 1fr;gap:.6rem 2rem;margin-top:1.2rem;list-style:none}
-.feat li,.pl li{color:var(--mute);font-size:.9rem;padding-left:1.1rem;position:relative}
-.feat li:before,.pl li:before{content:"";position:absolute;left:0;top:.6rem;width:6px;height:6px;border-radius:50%;background:var(--cyan)}
-.pl{list-style:none;margin-top:1rem}.pl li{margin-bottom:.4rem}
-.st{float:right}.st.c{color:var(--cyan);background:#5ee9e01a}.st.p{color:var(--violet);background:#8b7bff26}.st.n{color:var(--pink);background:#ff7ad91a}
-.card .tg{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:1rem}
-/* certs */
-.certs{display:grid;grid-template-columns:repeat(5,1fr);gap:1rem}
-.cert{aspect-ratio:4/3;border-radius:1.1rem;padding:0;overflow:hidden;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:.8rem;cursor:default;border:2px dashed var(--gb);background:var(--chip)}
-.cert.has{border:1px solid var(--gb);cursor:zoom-in}.cert.has:hover{--s:1.05;border-color:var(--cyan)}
-.cert img{width:100%;height:100%;object-fit:cover}.cert b{display:block;font-size:1.5rem;color:var(--violet)}
-#lb{position:fixed;inset:0;background:#05020ce6;display:none;place-items:center;z-index:100;padding:1.5rem}
-#lb.on{display:grid}#lb img{max-width:min(94vw,1100px);max-height:88vh;border-radius:.8rem}
-#lb button{position:absolute;top:1rem;right:1.2rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#fff;color:#111;font-size:1.1rem;cursor:pointer}
-#lb .nv{top:50%;right:auto;left:1rem;transform:translateY(-50%);font-size:1.6rem;line-height:1}#lb .nv.r{left:auto;right:1rem}
-#lbc{position:absolute;bottom:1rem;left:0;right:0;text-align:center;color:#fff;font-size:.9rem}
-/* contact */
-.cg{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.25rem}
-.cl a{display:block;padding:.9rem 0;border-bottom:1px solid var(--gb)}.cl small{display:block;color:var(--mute);font-size:.78rem}
-.cl a:hover b{color:var(--cyan)}
-form{display:grid;gap:.9rem}
-input,textarea{width:100%;padding:.85rem 1.1rem;border-radius:1rem;border:1px solid var(--gb);background:var(--field);color:var(--text);font:inherit;font-size:.92rem}
-input:focus,textarea:focus{outline:none;border-color:var(--violet)}
-::placeholder{color:var(--mute)}
-#msg{font-size:.9rem;min-height:1.4rem}
-footer{text-align:center;color:var(--mute);font-size:.85rem;padding:1rem 0 2.5rem}
-.rv{opacity:0;transform:translateY(24px);filter:blur(6px);transition:all .7s cubic-bezier(.22,1,.36,1)}.rv.in{opacity:1;filter:none;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1))}.rv.in.done{transition:transform .15s ease-out,opacity .3s,border-color .2s}
-.photo,.stats>div,.cert{transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) scale(var(--s,1));transition:transform .15s ease-out,border-color .2s;will-change:transform}
-.photo:hover,.stats>div:hover{--s:1.03}
-@media(max-width:860px){
-.hero,.cg,.g2,.g3{grid-template-columns:1fr}.certs{grid-template-columns:repeat(2,1fr)}.feat ul{grid-template-columns:1fr}
-#burger{display:block}.hm{display:none}
-.links{display:none;position:absolute;top:4.2rem;left:1rem;right:1rem;flex-direction:column;padding:.6rem;border-radius:1.5rem;background:var(--ink);border:1px solid var(--gb)}.links.open{display:flex}
-section{padding:4.5rem 0}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none;filter:none}}
-</style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Namonarayanan K | ECE Student & Cloud Computing Enthusiast</title>
+<meta name="description" content="Projects, skills and certificates of Namonarayanan K. Open to cloud computing internships.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0b0c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='bold' text-anchor='middle' fill='%23c6f432'%3ENK%3C/text%3E%3C/svg%3E">
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div id="bg"><div class="au a1"></div><div class="au a2"></div><div class="au a3"></div><div class="grid-bg"></div></div>
 <div id="bar"></div>
-<header><nav class="glass">
- <a class="logo" href="#top"><b>NK</b><span class="fd hm">Namonarayanan K</span></a>
+<header id="hd"><nav>
+ <a class="logo" href="#top"><i>NK</i><span>Namonarayanan K</span></a>
  <div class="links" id="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#certificates">Certificates</a><a href="#contact">Contact</a></div>
- <button class="ib" id="theme" aria-label="Switch light or dark mode" title="Light / dark">☀</button>
- <button class="ib" id="burger" aria-label="Open menu">☰</button>
+ <button class="ib" id="theme" aria-label="Switch light or dark mode"><svg class="ic-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="ic-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+ <button class="ib" id="burger" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></svg></button>
 </nav></header>
 
 <main>
 <section id="top"><div class="wrap hero">
  <div>
-  <span class="chip badge"><i></i>Open to cloud computing internships</span>
-  <p class="fd" style="margin-top:1.6rem;color:var(--mute);font-size:1.1rem">Hi, I'm</p>
-  <h1><span class="gt">Namonarayanan K</span></h1>
-  <p class="role fd"><span id="ty"></span><u>|</u></p>
-  <p class="lead">ECE student from Tenkasi who loves turning ideas into working systems, from sensors and RFID to cloud and databases.</p>
-  <p style="color:var(--mute);font-size:.85rem">📍 Tenkasi, Tamil Nadu, India</p>
-  <div class="cta">
-   <a class="btn m" href="#projects">View my projects ↗</a>
-   <a class="btn" href="#contact">Contact me</a>
-   <a class="btn m" id="rb2" href="resume.pdf" target="_blank" rel="noopener">📄 Resume</a>
-  </div>
+  <span class="badge hin"><i></i>Open to cloud computing internships</span>
+  <p class="hi hin" style="--d:.1s">Hi, I'm</p>
+  <h1><span class="ln"><span style="--d:.15s">Namonarayanan</span></span><span class="ln"><span style="--d:.28s">K.</span></span></h1>
+  <p class="role hin" style="--d:.5s"><span id="role">Cloud Computing Enthusiast</span></p>
+  <p class="lead hin" style="--d:.6s">ECE student from Tenkasi who turns ideas into working systems, from sensors and RFID to cloud and databases.</p>
+  <div class="cta hin" style="--d:.7s"><a class="btn pri" href="#projects">View projects</a><a class="btn" href="#contact">Contact me</a><a class="btn" id="rb" href="resume.pdf" target="_blank" rel="noopener">Resume</a></div>
  </div>
- <div class="right">
-  <!-- PHOTO: save your picture as photo.jpg next to this file -->
-  <div class="photo glass"><div class="ph"><div><b>NK</b><span id="phm">Loading photo...</span></div></div>
-   <img id="pic" alt="Namonarayanan K" style="display:none"></div>
-  <div class="stats">
-   <div class="glass"><b data-n="4">0</b><small>Projects built</small></div>
-   <div class="glass"><b data-n="4">0</b><small>Core skills</small></div>
-   <div class="glass"><b data-n="3">0</b><small>Languages spoken</small></div>
-   <div class="glass"><b>2028</b><small>Graduating</small></div>
+
+ <div class="lab hin" style="--d:.4s">
+  <div class="prof locked" id="prof">
+   <div class="pm"><div class="init">NK</div><img id="pic" alt="Namonarayanan K" hidden></div>
+   <div class="lock"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>Profile locked</div>
+   <div class="cap"><b>Namonarayanan K</b><span>ECE, Mepco Schlenk &middot; Tenkasi</span></div>
+  </div>
+  <div class="game">
+   <div class="gh"><p>Make the LED glow to unlock my profile.</p><button class="mini" id="reset" type="button">Reset</button></div>
+   <svg id="ckt" viewBox="0 0 420 240" role="group" aria-label="Logic circuit: A XOR B, then AND C, drives the LED Y">
+    <defs><filter id="bl" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+    <g class="wires" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+     <path id="wA" d="M66 50H110V76H150"/><path id="wB" d="M66 110H110V104H150"/><path id="wX" d="M210 90H235V117H260"/><path id="wC" d="M66 200H235V153H260"/><path id="wY" d="M320 135H360"/>
+    </g>
+    <g class="gate"><rect x="150" y="60" width="60" height="60" rx="14"/><text x="180" y="90">XOR</text></g>
+    <g class="gate"><rect x="260" y="100" width="60" height="70" rx="14"/><text x="290" y="135">AND</text></g>
+    <g class="sw" role="switch" aria-checked="false" aria-label="Input A" tabindex="0"><rect class="hit" x="4" y="14" width="68" height="72" fill="transparent"/><text class="lbl" x="38" y="26">A</text><rect x="10" y="32" width="56" height="36" rx="18"/><circle cx="28" cy="50" r="12"/></g>
+    <g class="sw" role="switch" aria-checked="false" aria-label="Input B" tabindex="0"><rect class="hit" x="4" y="74" width="68" height="72" fill="transparent"/><text class="lbl" x="38" y="86">B</text><rect x="10" y="92" width="56" height="36" rx="18"/><circle cx="28" cy="110" r="12"/></g>
+    <g class="sw" role="switch" aria-checked="false" aria-label="Input C" tabindex="0"><rect class="hit" x="4" y="164" width="68" height="72" fill="transparent"/><text class="lbl" x="38" y="176">C</text><rect x="10" y="182" width="56" height="36" rx="18"/><circle cx="28" cy="200" r="12"/></g>
+    <g id="led"><circle class="halo" cx="380" cy="135" r="26" filter="url(#bl)"/><circle class="bulb" cx="380" cy="135" r="17"/><text class="lbl" x="380" y="174">Y</text></g>
+   </svg>
+   <p id="state" role="status">Y = 0. Flip the switches.</p>
   </div>
  </div>
 </div></section>
 
+<div class="mq" aria-hidden="true"><div id="mq"></div></div>
+
 <section id="about"><div class="wrap">
- <span class="eb">About</span><h2>Where hardware meets <span class="gt">the cloud</span></h2>
- <div class="g g2" style="margin-top:2rem">
-  <div class="g">
-   <div class="glass glow card rv"><p style="font-size:1.05rem;color:var(--soft)">I'm a B.E. Electronics & Communication Engineering student at Mepco Schlenk Engineering College (2024–2028). I started with C and Python, then went deeper into SQL and cloud computing, and I enjoy connecting that software side with real hardware.</p><p style="font-size:1.05rem;color:var(--soft);margin-top:1rem">I build practical projects: a low-cost cooling wrap for milk cans for Smart India Hackathon 2026, a smart heat detection system, an RFID attendance system and an image steganography tool. Right now I'm looking for a cloud computing internship where I can learn from real production systems.</p></div>
-   <div class="glass glow card rv" style="display:flex;gap:1rem"><div class="ico" style="flex:none">🎓</div><div><small style="color:var(--cyan);letter-spacing:.18em">2024 – 2028</small><h3>Mepco Schlenk Engineering College</h3><p style="color:var(--soft)">B.E. Electronics & Communication Engineering</p><p>📍 Sivakasi, Tamil Nadu</p></div></div>
+ <h2 class="rv">Hardware that talks to the cloud.</h2>
+ <div class="two about" style="margin-top:3rem">
+  <div class="rv">
+   <p>I'm a B.E. Electronics & Communication Engineering student at Mepco Schlenk Engineering College (2024 to 2028). I started with C and Python, then went deeper into SQL and cloud computing, and I enjoy connecting that software side with real hardware.</p>
+   <p>I build practical projects: a low-cost cooling wrap for milk cans for Smart India Hackathon 2026, a smart heat detection system, an RFID attendance system and an image steganography tool. Right now I'm looking for a cloud computing internship where I can learn from real production systems.</p>
+   <dl class="facts"><div><dt>College</dt><dd>Mepco Schlenk Engineering College</dd></div><div><dt>Degree</dt><dd>B.E. ECE, 2024 to 2028</dd></div><div><dt>Based in</dt><dd>Tenkasi, Tamil Nadu</dd></div><div><dt>Languages</dt><dd>Tamil, Telugu, English</dd></div></dl>
   </div>
-  <div class="glass glow card rv"><h3 style="margin-bottom:1.4rem">My journey</h3><div class="tl">
-   <div><small>2023</small><p><b>Cloud computing & SQL</b><br>Learned the fundamentals; started collecting cloud certificates.</p></div>
-   <div><small>2023–24</small><p><b>C & Python</b><br>Completed both programming languages.</p></div>
-   <div><small>2024</small><p><b>B.E. ECE begins</b><br>Joined Mepco Schlenk Engineering College.</p></div>
-   <div><small>2026</small><p><b>Smart India Hackathon</b><br>Retrofit cooling wrap for milk cans (SIH26110).</p></div>
-   <div><small>2028</small><p><b>Graduation</b><br>Expected completion of B.E. ECE.</p></div>
-  </div></div>
+  <ol class="tl rv" style="--d:.1s">
+   <li><time>2023</time><div><b>Cloud computing & SQL</b><span>Learned the fundamentals and started collecting cloud certificates.</span></div></li>
+   <li><time>2024</time><div><b>B.E. ECE begins</b><span>Joined Mepco Schlenk Engineering College, after finishing C and Python.</span></div></li>
+   <li><time>2026</time><div><b>Smart India Hackathon</b><span>Retrofit cooling wrap for milk cans (SIH26110).</span></div></li>
+   <li><time>2028</time><div><b>Graduation</b><span>Expected completion of B.E. ECE.</span></div></li>
+  </ol>
  </div>
 </div></section>
 
 <section id="skills"><div class="wrap">
- <span class="eb">Skills</span><h2>Tools I <span class="gt">build with</span></h2>
- <p class="sub">Programming, data, cloud and electronics: the stack behind my projects.</p>
- <div class="g g3">
-  <div class="glass glow card rv"><div class="ico">⌨</div><h3>Programming</h3><p>Strong foundations in low-level and scripting languages.</p><div class="tags"><span class="chip">C</span><span class="chip">Python</span></div></div>
-  <div class="glass glow card rv"><div class="ico">🗄</div><h3>Databases</h3><p>Designing schemas and querying data.</p><div class="tags"><span class="chip">SQL</span></div></div>
-  <div class="glass glow card rv"><div class="ico">☁</div><h3>Cloud</h3><p>Cloud concepts backed by multiple certifications.</p><div class="tags"><span class="chip">Cloud Computing</span><span class="chip">Cloud Certifications</span></div></div>
-  <div class="glass glow card rv"><div class="ico">🔌</div><h3>Electronics</h3><p>ECE fundamentals applied in hardware projects.</p><div class="tags"><span class="chip">RFID</span><span class="chip">Sensors</span><span class="chip">Thermal Design</span></div></div>
-  <div class="glass glow card rv"><div class="ico">🌐</div><h3>Languages</h3><p>Comfortable communicating in three languages.</p><div class="tags"><span class="chip">Tamil</span><span class="chip">Telugu</span><span class="chip">English</span></div></div>
+ <h2 class="rv">Tools I build with.</h2>
+ <p class="sub rv">Programming, data, cloud and electronics: the stack behind my projects.</p>
+ <div class="sk rv">
+  <div><h3>Programming</h3><div class="chips"><span class="chip">C</span><span class="chip">Python</span></div></div>
+  <div><h3>Databases</h3><div class="chips"><span class="chip">SQL</span></div></div>
+  <div><h3>Cloud</h3><div class="chips"><span class="chip">Cloud Computing</span><span class="chip">Cloud Certifications</span></div></div>
+  <div><h3>Electronics</h3><div class="chips"><span class="chip">RFID</span><span class="chip">Sensors</span><span class="chip">Thermal Design</span></div></div>
+  <div><h3>Languages</h3><div class="chips"><span class="chip">Tamil</span><span class="chip">Telugu</span><span class="chip">English</span></div></div>
  </div>
- <div class="mq"><div id="mq"></div></div>
 </div></section>
 
 <section id="projects"><div class="wrap">
- <span class="eb">Projects</span><h2>Things I've <span class="gt">built & am building</span></h2>
- <p class="sub">From a hackathon hardware solution to RFID, sensors, security and a social-impact idea.</p>
- <div class="g g2">
-  <div class="glass glow card feat rv"><span class="chip st p">Prototype & testing</span><div class="ico">🌡</div><p class="tg" style="margin:0">Smart India Hackathon 2026 · SIH26110</p><h3 style="font-size:1.7rem">Milk Can Cooling Wrap</h3>
-   <p style="color:var(--soft)">A low-cost retrofit cooling wrap that fits a farmer's existing 30–40 L milk can and keeps milk at 4–8 °C for 6–12 hours, with no continuous electricity.</p>
-   <ul><li>Layered wall: waterproof fabric, foam insulation, quilted PCM pockets, inner lining.</li><li>Rigid corrugated-plastic ring stack at the base protects the PCM pack from the can's weight.</li><li>Rope drawstring plus an elastic lid cover seal heat out at the shoulder.</li><li>Testing plan: 4 conditions (room / outdoor, with and without pack) logged every 15–30 min.</li></ul>
-   <div class="tags"><span class="chip">PCM</span><span class="chip">Insulation</span><span class="chip">Hardware design</span><span class="chip">Field testing</span></div></div>
-  <div class="glass glow card rv"><span class="chip st c">Completed</span><div class="ico">🔥</div><p class="tg" style="margin:0">Embedded · Safety</p><h3>Smart Heat Detection System</h3><p style="color:var(--soft)">A sensor-based system that monitors temperature and detects abnormal heat so it can be flagged early.</p><ul class="pl"><li>Temperature sensing and threshold detection.</li><li>Built as a hands-on ECE project.</li></ul><div class="tags"><span class="chip">Sensors</span><span class="chip">Embedded</span><span class="chip">Electronics</span></div></div>
-  <div class="glass glow card rv"><span class="chip st c">Completed</span><div class="ico">📡</div><p class="tg" style="margin:0">Automation</p><h3>RFID Attendance Management System</h3><p style="color:var(--soft)">Contactless attendance: scan an RFID tag and the entry is recorded automatically instead of marking by hand.</p><ul class="pl"><li>Tag-based identification.</li><li>Automated attendance records.</li></ul><div class="tags"><span class="chip">RFID</span><span class="chip">Electronics</span><span class="chip">Database</span></div></div>
-  <div class="glass glow card rv"><span class="chip st c">Completed</span><div class="ico">🖼</div><p class="tg" style="margin:0">Security</p><h3>Image Steganography</h3><p style="color:var(--soft)">Hides secret information inside an ordinary image so the message travels unnoticed, and extracts it back on the other side.</p><ul class="pl"><li>Embed and extract hidden data.</li><li>Image looks unchanged to the eye.</li></ul><div class="tags"><span class="chip">Security</span><span class="chip">Image processing</span></div></div>
-  <div class="glass glow card rv"><span class="chip st n">Concept</span><div class="ico">🏛</div><p class="tg" style="margin:0">Idea · Social impact</p><h3>CivicAid × Gram Sahayak</h3><p style="color:var(--soft)">One platform that tells people which government welfare schemes they qualify for, as a web app and a WhatsApp bot built for villages.</p><ul class="pl"><li>Profile to eligible schemes, benefits, documents and apply links.</li><li>Tamil and English, with voice support and just 5 simple questions.</li></ul><div class="tags"><span class="chip">Web</span><span class="chip">WhatsApp bot</span><span class="chip">Voice</span></div></div>
- </div>
+ <h2 class="rv">Things I've built.</h2>
+ <p class="sub rv">From a hackathon hardware solution to RFID, sensors, security and a social-impact idea.</p>
+ <article class="pj rv"><div><p class="st">Prototype and testing &middot; SIH26110</p><h3>Milk Can Cooling Wrap</h3></div><div><p>A low-cost retrofit cooling wrap that fits a farmer's existing 30 to 40 L milk can and keeps milk at 4 to 8 &deg;C for 6 to 12 hours, with no continuous electricity.</p><ul><li>Layered wall: waterproof fabric, foam insulation, quilted PCM pockets, inner lining.</li><li>Rigid ring stack at the base protects the PCM pack from the can's weight.</li><li>Drawstring and elastic lid cover seal heat out at the shoulder.</li><li>Testing plan: 4 conditions, logged every 15 to 30 minutes.</li></ul><div class="chips"><span class="chip">PCM</span><span class="chip">Insulation</span><span class="chip">Field testing</span></div></div></article>
+ <article class="pj rv"><div><p class="st">Completed</p><h3>Smart Heat Detection System</h3></div><div><p>A sensor-based system that monitors temperature and detects abnormal heat so it can be flagged early.</p><div class="chips"><span class="chip">Sensors</span><span class="chip">Embedded</span><span class="chip">Electronics</span></div></div></article>
+ <article class="pj rv"><div><p class="st">Completed</p><h3>RFID Attendance System</h3></div><div><p>Contactless attendance: scan an RFID tag and the entry is recorded automatically instead of marking by hand.</p><div class="chips"><span class="chip">RFID</span><span class="chip">Electronics</span><span class="chip">Database</span></div></div></article>
+ <article class="pj rv"><div><p class="st">Completed</p><h3>Image Steganography</h3></div><div><p>Hides secret information inside an ordinary image so the message travels unnoticed, then extracts it on the other side.</p><div class="chips"><span class="chip">Security</span><span class="chip">Image processing</span></div></div></article>
+ <article class="pj rv"><div><p class="st">Concept</p><h3>CivicAid x Gram Sahayak</h3></div><div><p>One platform that tells people which government welfare schemes they qualify for, as a web app and a WhatsApp bot built for villages. Tamil and English, with voice support and just 5 simple questions.</p><div class="chips"><span class="chip">Web</span><span class="chip">WhatsApp bot</span><span class="chip">Voice</span></div></div></article>
 </div></section>
 
 <section id="certificates"><div class="wrap">
- <span class="eb">Certificates</span><h2>Always <span class="gt">learning cloud</span></h2>
- <p class="sub">Click a certificate to view it full size.</p>
- <div class="certs" id="certs"></div>
+ <h2 class="rv">Always learning.</h2>
+ <p class="sub rv">Select a certificate to view it full size.</p>
+ <div class="certs rv" id="certs"></div>
 </div></section>
 
 <section id="contact"><div class="wrap">
- <span class="eb">Contact</span><h2>Let's <span class="gt">work together</span></h2>
- <p class="sub">Looking for a cloud computing internship? Or have a project idea? Send a message and it lands in my inbox.</p>
+ <h2 class="rv">Let's work together.</h2>
+ <p class="sub rv">Looking for a cloud computing internship, or have a project idea? Send a message and it lands in my inbox.</p>
  <div class="cg">
-  <div class="glass glow card cl rv">
+  <div class="cl rv">
    <a href="mailto:namo15048@gmail.com"><small>Email</small><b>namo15048@gmail.com</b></a>
    <a href="tel:+917871020498"><small>Phone</small><b>7871020498</b></a>
-   <a href="mailto:namonarayanank_bec28@mepcoeng.ac.in"><small>College email (GitHub account)</small><b>namonarayanank_bec28@mepcoeng.ac.in</b></a>
-   <a id="gh" href="#" target="_blank" rel="noopener" style="display:none"><small>GitHub</small><b>Open profile</b></a>
-   <a id="li" href="#" target="_blank" rel="noopener" style="display:none"><small>LinkedIn</small><b>Open profile</b></a>
-   <p style="margin-top:1rem;font-size:.85rem">Based in Tenkasi, Tamil Nadu. I speak Tamil, Telugu and English.</p>
+   <a href="mailto:namonarayanank_bec28@mepcoeng.ac.in"><small>College email</small><b>namonarayanank_bec28@mepcoeng.ac.in</b></a>
+   <a id="gh" href="#" target="_blank" rel="noopener" hidden><small>GitHub</small><b>Open profile</b></a>
+   <a id="li" href="#" target="_blank" rel="noopener" hidden><small>LinkedIn</small><b>Open profile</b></a>
   </div>
-  <div class="glass card rv"><form id="form">
-   <input name="name" placeholder="Your name" required autocomplete="name">
-   <input name="email" type="email" placeholder="Your email (so I can reply)" required autocomplete="email">
-   <textarea name="message" rows="5" placeholder="Your message" required></textarea>
+  <form id="form" class="rv" style="--d:.1s">
+   <input name="name" placeholder="Your name" required autocomplete="name" aria-label="Your name">
+   <input name="email" type="email" placeholder="Your email, so I can reply" required autocomplete="email" aria-label="Your email">
+   <textarea name="message" rows="5" placeholder="Your message" required aria-label="Your message"></textarea>
    <input name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-   <button class="btn m" id="send" type="submit" style="justify-self:start">Send message ➤</button>
+   <button class="btn pri" id="send" type="submit" style="justify-self:start">Send message</button>
    <p id="msg" role="status"></p>
-  </form></div>
+  </form>
  </div>
 </div></section>
 </main>
-<footer>© <span id="yr"></span> Namonarayanan K</footer>
-<div id="lb" role="dialog" aria-label="Certificate preview"><button id="lbx" aria-label="Close">✕</button><button id="lbp" class="nv" aria-label="Previous">‹</button><button id="lbn" class="nv r" aria-label="Next">›</button><img alt=""><p id="lbc"></p></div>
+<footer class="wrap">&copy; <span id="yr"></span> Namonarayanan K</footer>
 
-<script>
-/* ===== EDIT THESE ===== */
-const CONFIG={
- photo:"pic1.jpg",           // your photo file name (same folder as index.html)
- resumeUrl:"resume.pdf",   // upload resume.pdf next to index.html in GitHub, or paste an online link. file:/// links do NOT work online
- github:"",                 // https://github.com/yourname
- linkedin:"",               // https://linkedin.com/in/yourname
- email:"namo15048@gmail.com",
- certificates:[             // add image paths, e.g. "certs/aws.jpg"
-  {src:"BHARATH_IV.jpg",title:"IV at BSNL"},{src:"IOT4.0.jpg",title:"IOT4.0"},
-  {src:"IOT.jpg",title:"IOT"},{src:"JAVA.jpg",title:"Programming in java"},{src:"SIH.jpg",title:"SIH"},{src:"python1.jpg",title:"python1"},{src:"python2.jpg",title:"python2"},{src:"python3.jpg",title:"python3"},{src:"DS-1.jpg",title:"Data structure"},{src:"DS-2.jpg",title:"Data structure 2"},{src:"DBMS-1.jpg",title:"Data base management system"},{src:"DBMS-2.jpg",title:"Data base management system2"},{src:"DBMS-no sql.jpg",title:"no sql in data base"},{src:"SE.jpg",title:"software engineering and agile software developement"}]
-};
-const $=s=>document.querySelector(s),root=document.documentElement;
-/* theme toggle */
-const tb=$('#theme');
-function setTheme(t){root.dataset.theme=t;tb.textContent=t==='dark'?'☀':'☾';try{localStorage.setItem('theme',t)}catch(e){}}
-let sv=null;try{sv=localStorage.getItem('theme')}catch(e){}
-setTheme(sv||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'));
-tb.onclick=()=>setTheme(root.dataset.theme==='dark'?'light':'dark');
-/* links */
-$('#rb2').href=CONFIG.resumeUrl;
-if(CONFIG.github){$('#gh').href=CONFIG.github;$('#gh').style.display='block'}
-if(CONFIG.linkedin){$('#li').href=CONFIG.linkedin;$('#li').style.display='block'}
-$('#yr').textContent=new Date().getFullYear();
-$('#burger').onclick=()=>$('#links').classList.toggle('open');
-document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
-/* photo: tries your file name, then common variants (GitHub file names are case-sensitive) */
-(function(){const list=[...new Set([CONFIG.photo,'pic1.jpg','pic1.jpeg','pic1.png','pic1.webp','pic1.JPG','pic1.JPEG','pic1.PNG','pic2.jpg','photo.jpg','photo.png'])];
- const pic=$('#pic'),ph=document.querySelector('.ph');
- (function go(i){if(i>=list.length){$('#phm').innerHTML='Photo not found.<br>Upload <b style="display:inline;font-size:inherit;-webkit-text-fill-color:currentColor">'+CONFIG.photo+'</b> next to index.html';return}
-  const t=new Image();t.onload=()=>{pic.src=list[i];pic.style.display='block';ph.style.display='none'};t.onerror=()=>go(i+1);t.src=list[i]})(0)})();
-/* marquee */
-const sk=["C","Python","SQL","Cloud Computing","RFID","Sensors","Steganography","PCM Cooling","Tamil","Telugu","English"];
-$('#mq').innerHTML=[...sk,...sk].map(s=>'<span class="glass">'+s+'</span>').join('');
-/* typing */
-const roles=["Cloud Computing Enthusiast","ECE Undergraduate","Hardware + Software Builder"];
-let ri=0,ci=0,dl=false;
-(function t(){const r=roles[ri];$('#ty').textContent=r.slice(0,ci);
- if(!dl&&ci===r.length){dl=true;return setTimeout(t,1400)}
- if(dl&&ci===0){dl=false;ri=(ri+1)%roles.length}
- ci+=dl?-1:1;setTimeout(t,dl?35:70)})();
-/* progress + reveal + count-up + glow */
-addEventListener('scroll',()=>{const h=root;$('#bar').style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'},{passive:true});
-const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');setTimeout(()=>x.target.classList.add('done'),800);io.unobserve(x.target)}}),{threshold:.1});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
-document.querySelectorAll('[data-n]').forEach(el=>{const n=+el.dataset.n;let i=0;const iv=setInterval(()=>{el.textContent=++i;if(i>=n)clearInterval(iv)},350)});
-/* 3D tilt: cards, photo, stats, certificates follow the cursor */
-const TILT='.glow,.photo,.stats>div,.cert.has';let tcur=null;
-const untilt=c=>{c.style.setProperty('--rx','0deg');c.style.setProperty('--ry','0deg')};
-document.addEventListener('pointermove',e=>{
- if(e.pointerType==='touch'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
- const c=e.target.closest&&e.target.closest(TILT);
- if(tcur&&tcur!==c)untilt(tcur);tcur=c;if(!c)return;
- const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height,k=c.classList.contains('cert')?10:7;
- c.style.setProperty('--rx',((.5-y)*2*k).toFixed(2)+'deg');c.style.setProperty('--ry',((x-.5)*2*k).toFixed(2)+'deg');
- c.style.setProperty('--mx',x*100+'%');c.style.setProperty('--my',y*100+'%')});
-document.addEventListener('pointerleave',()=>{if(tcur)untilt(tcur);tcur=null});
-/* certificates + lightbox */
-const cw=$('#certs'),lb=$('#lb'),li=lb.querySelector('img');
-const shown=CONFIG.certificates.filter(c=>c.src);let cur=0;
-const openLb=i=>{cur=(i+shown.length)%shown.length;li.src=shown[cur].src;li.alt=shown[cur].title;$('#lbc').textContent=shown[cur].title+'  ·  '+(cur+1)+' / '+shown.length;lb.classList.add('on')};
-const slots=Math.max(CONFIG.certificates.length,5);
-Array.from({length:slots},(_,i)=>CONFIG.certificates[i]||{}).forEach((c,i)=>{
- const d=document.createElement('button');d.type='button';d.className='cert glass';
- if(c.src){d.classList.add('has');const im=new Image();im.alt=c.title;im.loading='lazy';im.src=c.src;d.appendChild(im);
-  im.onerror=()=>{d.classList.remove('has');d.innerHTML='<div><b>+</b>Image not found</div>'};
-  d.onclick=()=>openLb(shown.indexOf(c))}
- else d.innerHTML='<div><b>+</b>Certificate '+(i+1)+'</div>';
- cw.appendChild(d)});
-lb.onclick=e=>{if(e.target===lb||e.target.id==='lbx')lb.classList.remove('on')};
-$('#lbp').onclick=e=>{e.stopPropagation();openLb(cur-1)};$('#lbn').onclick=e=>{e.stopPropagation();openLb(cur+1)};
-addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')openLb(cur+1);if(e.key==='ArrowLeft')openLb(cur-1)});
-/* contact form -> email */
-$('#form').onsubmit=async e=>{
- e.preventDefault();const f=e.target,m=$('#msg'),b=$('#send');
- b.disabled=true;b.textContent='Sending...';m.textContent='';
- try{
-  const r=await fetch('https://formsubmit.co/ajax/'+CONFIG.email,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},
-   body:JSON.stringify({name:f.name.value,email:f.email.value,message:f.message.value,_subject:'Portfolio message from '+f.name.value,_replyto:f.email.value,_honey:f._honey.value})});
-  const j=await r.json();
-  if(r.ok&&(j.success===true||j.success==='true')){m.style.color='var(--cyan)';m.textContent='Message sent. I will reply soon.';f.reset()}else throw 0;
- }catch(x){m.style.color='#ff7a7a';m.innerHTML='Could not send. Email me at <a href="mailto:'+CONFIG.email+'"><u>'+CONFIG.email+'</u></a>.'}
- b.disabled=false;b.textContent='Send message ➤'};
-</script>
+<div id="lb" role="dialog" aria-label="Certificate preview"><button id="lbx" aria-label="Close">&#10005;</button><button id="lbp" class="nv" aria-label="Previous">&#8249;</button><button id="lbn" class="nv r" aria-label="Next">&#8250;</button><img alt=""><p id="lbc"></p></div>
+<script src="script.js"></script>
 </body>
 </html>
