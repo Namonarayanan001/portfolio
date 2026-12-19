@@ -72,7 +72,7 @@ function render(){
  $('#state').textContent=solved?(y?'Y = 1. Profile unlocked.':'Profile unlocked. Reset to play again.'):'Y = '+y+'. Flip the switches.';
 }
 sw.forEach((e,i)=>{
- const flip=()=>{st[i]^=1;render()};
+ const flip=()=>{st[i]^=1;render();navigator.vibrate&&navigator.vibrate(12)};
  e.onclick=flip;
  e.onkeydown=k=>{if(k.key===' '||k.key==='Enter'){k.preventDefault();flip()}};
 });
@@ -103,3 +103,32 @@ $('#form').onsubmit=async e=>{
  }catch(x){m.style.color='#ff7a7a';m.innerHTML='Could not send. Email me at <a href="mailto:'+CONFIG.email+'"><u>'+CONFIG.email+'</u></a>.'}
  b.disabled=false;b.textContent='Send message';
 };
+
+/* keys 1/2/3 flip the switches */
+addEventListener('keydown',e=>{if(/^[123]$/.test(e.key)&&!e.ctrlKey&&!e.metaKey&&!/input|textarea/i.test(e.target.tagName))sw[e.key-1].dispatchEvent(new Event('click'))});
+
+/* projects accordion */
+$$('.pj').forEach(p=>{const b=p.querySelector('.ph');b.onclick=()=>{const o=p.classList.toggle('open');b.setAttribute('aria-expanded',o)}});
+
+/* scrollspy */
+const spy=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting)$$('.links a').forEach(a=>a.classList.toggle('act',a.getAttribute('href')==='#'+x.target.id))}),{rootMargin:'-45% 0px -50% 0px'});
+$$('main section[id]').forEach(s=>spy.observe(s));
+
+/* pointer reactions (mouse only) */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!calm){
+ const top=$('#top');let raf=0;
+ addEventListener('pointermove',e=>{
+  if(raf)return;raf=requestAnimationFrame(()=>{raf=0;
+   const t=top.getBoundingClientRect();
+   if(t.bottom>0){top.style.setProperty('--hx',(e.clientX-t.left)+'px');top.style.setProperty('--hy',(e.clientY-t.top)+'px');
+    const r=lab.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5,near=Math.abs(x)<1&&Math.abs(y)<1;
+    lab.style.setProperty('--rx',near?(-y*6).toFixed(2)+'deg':'0deg');lab.style.setProperty('--ry',near?(x*6).toFixed(2)+'deg':'0deg')}
+   const p=e.target.closest&&e.target.closest('.pj');
+   if(p){const r=p.getBoundingClientRect();p.style.setProperty('--mx',(e.clientX-r.left)+'px');p.style.setProperty('--my',(e.clientY-r.top)+'px')}
+  })});
+ document.addEventListener('pointerleave',()=>{lab.style.setProperty('--rx','0deg');lab.style.setProperty('--ry','0deg')});
+}
+
+/* swipe in certificate preview */
+let tx=0;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)openLb(cur+(d<0?1:-1))});
