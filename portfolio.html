@@ -64,7 +64,7 @@ h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;line-height:1.05;letter-sp
 .right{animation:bob 5s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(-8px)}}
 .photo{width:100%;max-width:22rem;aspect-ratio:4/5;margin:0 auto 1.2rem;padding:.6rem;border-radius:2rem;position:relative;overflow:hidden}
-.photo img{width:100%;height:100%;object-fit:cover;border-radius:1.5rem;display:block}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:center 22%;border-radius:1.5rem;display:block}
 .ph{position:absolute;inset:.6rem;border-radius:1.5rem;display:grid;place-items:center;text-align:center;color:var(--mute);font-size:.85rem;background:repeating-linear-gradient(45deg,var(--chip),var(--chip) 12px,transparent 12px,transparent 24px)}
 .ph b{display:block;font-family:'Space Grotesk';font-size:3rem;background:linear-gradient(135deg,var(--violet),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:.5rem;max-width:22rem;margin:0 auto}
@@ -100,7 +100,9 @@ h1{font-size:clamp(2.6rem,7vw,4.6rem);font-weight:700;line-height:1.05;letter-sp
 .cert img{width:100%;height:100%;object-fit:cover}.cert b{display:block;font-size:1.5rem;color:var(--violet)}
 #lb{position:fixed;inset:0;background:#05020ce6;display:none;place-items:center;z-index:100;padding:1.5rem}
 #lb.on{display:grid}#lb img{max-width:min(94vw,1100px);max-height:88vh;border-radius:.8rem}
-#lb button{position:absolute;top:1rem;right:1.2rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#fff;font-size:1.1rem;cursor:pointer}
+#lb button{position:absolute;top:1rem;right:1.2rem;width:2.6rem;height:2.6rem;border-radius:50%;border:0;background:#fff;color:#111;font-size:1.1rem;cursor:pointer}
+#lb .nv{top:50%;right:auto;left:1rem;transform:translateY(-50%);font-size:1.6rem;line-height:1}#lb .nv.r{left:auto;right:1rem}
+#lbc{position:absolute;bottom:1rem;left:0;right:0;text-align:center;color:#fff;font-size:.9rem}
 /* contact */
 .cg{display:grid;grid-template-columns:.9fr 1.1fr;gap:1.25rem}
 .cl a{display:block;padding:.9rem 0;border-bottom:1px solid var(--gb)}.cl small{display:block;color:var(--mute);font-size:.78rem}
@@ -149,8 +151,8 @@ section{padding:4.5rem 0}}
  </div>
  <div class="right">
   <!-- PHOTO: save your picture as photo.jpg next to this file -->
-  <div class="photo glass"><div class="ph"><div><b>NK</b>Add your photo<br>photo.jpg</div></div>
-   <img src="pic1.jpg" alt="Namonarayanan K" onerror="this.style.display='none'" onload="this.previousElementSibling.style.display='none'"></div>
+  <div class="photo glass"><div class="ph"><div><b>NK</b><span id="phm">Loading photo...</span></div></div>
+   <img id="pic" alt="Namonarayanan K" style="display:none"></div>
   <div class="stats">
    <div class="glass"><b data-n="4">0</b><small>Projects built</small></div>
    <div class="glass"><b data-n="4">0</b><small>Core skills</small></div>
@@ -235,11 +237,12 @@ section{padding:4.5rem 0}}
 </div></section>
 </main>
 <footer>© <span id="yr"></span> Namonarayanan K</footer>
-<div id="lb" role="dialog" aria-label="Certificate preview"><button aria-label="Close">✕</button><img alt=""></div>
+<div id="lb" role="dialog" aria-label="Certificate preview"><button id="lbx" aria-label="Close">✕</button><button id="lbp" class="nv" aria-label="Previous">‹</button><button id="lbn" class="nv r" aria-label="Next">›</button><img alt=""><p id="lbc"></p></div>
 
 <script>
 /* ===== EDIT THESE ===== */
 const CONFIG={
+ photo:"pic1.jpg",           // your photo file name (same folder as index.html)
  resumeUrl:"resume.pdf",   // upload resume.pdf next to index.html in GitHub, or paste an online link. file:/// links do NOT work online
  github:"",                 // https://github.com/yourname
  linkedin:"",               // https://linkedin.com/in/yourname
@@ -262,6 +265,11 @@ if(CONFIG.linkedin){$('#li').href=CONFIG.linkedin;$('#li').style.display='block'
 $('#yr').textContent=new Date().getFullYear();
 $('#burger').onclick=()=>$('#links').classList.toggle('open');
 document.querySelectorAll('.links a').forEach(a=>a.onclick=()=>$('#links').classList.remove('open'));
+/* photo: tries your file name, then common variants (GitHub file names are case-sensitive) */
+(function(){const list=[...new Set([CONFIG.photo,'pic1.jpg','pic1.jpeg','pic1.png','pic1.webp','pic1.JPG','pic1.JPEG','pic1.PNG','pic2.jpg','photo.jpg','photo.png'])];
+ const pic=$('#pic'),ph=document.querySelector('.ph');
+ (function go(i){if(i>=list.length){$('#phm').innerHTML='Photo not found.<br>Upload <b style="display:inline;font-size:inherit;-webkit-text-fill-color:currentColor">'+CONFIG.photo+'</b> next to index.html';return}
+  const t=new Image();t.onload=()=>{pic.src=list[i];pic.style.display='block';ph.style.display='none'};t.onerror=()=>go(i+1);t.src=list[i]})(0)})();
 /* marquee */
 const sk=["C","Python","SQL","Cloud Computing","RFID","Sensors","Steganography","PCM Cooling","Tamil","Telugu","English"];
 $('#mq').innerHTML=[...sk,...sk].map(s=>'<span class="glass">'+s+'</span>').join('');
@@ -290,15 +298,19 @@ document.addEventListener('pointermove',e=>{
 document.addEventListener('pointerleave',()=>{if(tcur)untilt(tcur);tcur=null});
 /* certificates + lightbox */
 const cw=$('#certs'),lb=$('#lb'),li=lb.querySelector('img');
-CONFIG.certificates.slice(0,5).forEach((c,i)=>{
+const shown=CONFIG.certificates.filter(c=>c.src);let cur=0;
+const openLb=i=>{cur=(i+shown.length)%shown.length;li.src=shown[cur].src;li.alt=shown[cur].title;$('#lbc').textContent=shown[cur].title+'  ·  '+(cur+1)+' / '+shown.length;lb.classList.add('on')};
+const slots=Math.max(CONFIG.certificates.length,5);
+Array.from({length:slots},(_,i)=>CONFIG.certificates[i]||{}).forEach((c,i)=>{
  const d=document.createElement('button');d.type='button';d.className='cert glass';
  if(c.src){d.classList.add('has');const im=new Image();im.alt=c.title;im.loading='lazy';im.src=c.src;d.appendChild(im);
   im.onerror=()=>{d.classList.remove('has');d.innerHTML='<div><b>+</b>Image not found</div>'};
-  d.onclick=()=>{li.src=c.src;li.alt=c.title;lb.classList.add('on')}}
+  d.onclick=()=>openLb(shown.indexOf(c))}
  else d.innerHTML='<div><b>+</b>Certificate '+(i+1)+'</div>';
  cw.appendChild(d)});
-lb.onclick=()=>lb.classList.remove('on');
-addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+lb.onclick=e=>{if(e.target===lb||e.target.id==='lbx')lb.classList.remove('on')};
+$('#lbp').onclick=e=>{e.stopPropagation();openLb(cur-1)};$('#lbn').onclick=e=>{e.stopPropagation();openLb(cur+1)};
+addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')lb.classList.remove('on');if(e.key==='ArrowRight')openLb(cur+1);if(e.key==='ArrowLeft')openLb(cur-1)});
 /* contact form -> email */
 $('#form').onsubmit=async e=>{
  e.preventDefault();const f=e.target,m=$('#msg'),b=$('#send');
