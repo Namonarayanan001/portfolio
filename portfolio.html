@@ -151,10 +151,6 @@ footer{padding:2rem 0 3rem;color:var(--mu);font-size:.9rem}
 .pj:before{content:"";position:absolute;inset:0 -1rem;border-radius:1.2rem;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--acc) 9%,transparent),transparent 65%)}
 .pj:hover:before{opacity:1}
 
-/* photo fit */
-.pm .bgp{filter:blur(26px) brightness(.75);transform:scale(1.3)}
-.pm:not(.contain) .bgp{display:none}
-.pm.contain #pic{object-fit:contain;object-position:center}
 /* counter */
 footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
 #vc{display:inline-flex;align-items:center;gap:.5rem}#vc svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#vc b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
@@ -170,6 +166,21 @@ html.wait{overflow:hidden}html.wait .hin,html.wait .ln span{animation-play-state
 .lit #il{fill:var(--acc);stroke:var(--acc);filter:drop-shadow(0 0 10px var(--acc))}
 #in{font-size:1.1rem;font-variant-numeric:tabular-nums;color:var(--mu);letter-spacing:.05em}
 #intro.go .ic{opacity:0;transform:scale(.9)}#intro.go .top{transform:translateY(-101%)}#intro.go .bot{transform:translateY(101%)}
+
+/* views pill (top of hero) */
+.meta{display:flex;flex-wrap:wrap;gap:.6rem}
+.views{color:var(--tx);animation:up .6s var(--e) both}.views svg{width:16px;height:16px;stroke:var(--at);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.views b{font-weight:600;font-variant-numeric:tabular-nums}
+.badge{align-items:center}.views{display:inline-flex;gap:.5rem;align-items:center}
+/* cursor: ring, magnetic buttons, click ripple */
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;border:1.5px solid var(--at);border-radius:50%;pointer-events:none;z-index:150;opacity:0;transition:opacity .3s,scale .35s var(--e),background .3s}
+#cur.show{opacity:.7}#cur.big{scale:1.9;background:color-mix(in srgb,var(--acc) 14%,transparent)}#cur.dn{scale:.75}
+.rpl{position:fixed;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;border:1.5px solid var(--at);pointer-events:none;z-index:149;animation:rp .65s var(--e) forwards}
+@keyframes rp{to{transform:scale(5);opacity:0}}
+.btn,.mini,.ib{translate:var(--bx,0px) var(--by,0px)}
+.btn{transition:transform .25s var(--e),translate .2s ease-out,border-color .25s,box-shadow .3s}
+.ib{transition:transform .3s var(--e),translate .2s ease-out}
+.mini{transition:border-color .2s,translate .2s ease-out}
 </style>
 </head>
 <body>
@@ -185,7 +196,7 @@ html.wait{overflow:hidden}html.wait .hin,html.wait .ln span{animation-play-state
 <main>
 <section id="top"><div class="wrap hero">
  <div>
-  <span class="badge hin"><i></i>Open to cloud computing internships</span>
+  <div class="meta hin"><span class="badge"><i></i>Open to cloud computing internships</span><span class="badge views" id="vc" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="vn">0</b> views</span></div>
   <p class="hi hin" style="--d:.1s">Hi, I'm</p>
   <h1><span class="ln"><span style="--d:.15s">Namonarayanan</span></span><span class="ln"><span style="--d:.28s">K.</span></span></h1>
   <p class="role hin" style="--d:.5s"><span id="role">Cloud Computing Enthusiast</span></p>
@@ -195,7 +206,7 @@ html.wait{overflow:hidden}html.wait .hin,html.wait .ln span{animation-play-state
 
  <div class="lab hin" style="--d:.4s">
   <div class="prof locked" id="prof">
-   <div class="pm" id="pm"><img id="pic2" class="bgp" alt="" aria-hidden="true" hidden><img id="pic" alt="Namonarayanan K" hidden></div>
+   <div class="pm" id="pm"><img id="pic" alt="Namonarayanan K" hidden></div>
    <div class="lock"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
   </div>
   <div class="game">
@@ -286,7 +297,7 @@ html.wait{overflow:hidden}html.wait .hin,html.wait .ln span{animation-play-state
  </div>
 </div></section>
 </main>
-<footer class="wrap"><span>&copy; <span id="yr"></span> Namonarayanan K</span><span id="vc" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="vn">0</b> visits</span></footer>
+<footer class="wrap"><span>&copy; <span id="yr"></span> Namonarayanan K</span></footer>
 
 <div id="lb" role="dialog" aria-label="Certificate preview"><button id="lbx" aria-label="Close">&#10005;</button><button id="lbp" class="nv" aria-label="Previous">&#8249;</button><button id="lbn" class="nv r" aria-label="Next">&#8250;</button><img alt=""><p id="lbc"></p></div>
 <script>
@@ -301,7 +312,7 @@ html.wait{overflow:hidden}html.wait .hin,html.wait .ln span{animation-play-state
 /* ===== EDIT THESE ===== */
 const CONFIG={
  photo:"img1.jpg",          // your photo, same folder as index.html
- photoFit:"contain",        // "contain" shows the whole photo, "cover" fills the card and crops
+ photoFocus:"50% 15%",      // which part stays visible if the photo is cropped, e.g. "50% 0%" = top
  resumeUrl:"resume.pdf",
  github:"",                 // https://github.com/yourname
  linkedin:"",               // https://linkedin.com/in/yourname
@@ -357,9 +368,10 @@ $('#mq').innerHTML=[...sk,...sk].map(s=>'<span>'+s+'</span>').join('');
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});
 $$('.rv').forEach(e=>io.observe(e));
 
-/* photo: tries your file name, then common variants */
-(function(){const list=[...new Set([CONFIG.photo,'img1.jpg','img1.jpeg','img1.png','img1.webp','img1.JPG','img1.JPEG','img1.PNG','pic1.jpg','photo.jpg'])],pic=$('#pic'),bgp=$('#pic2');
- (function go(i){if(i>=list.length)return;const t=new Image();t.onload=()=>{pic.src=bgp.src=list[i];pic.hidden=bgp.hidden=false;$('#pm').classList.add(CONFIG.photoFit==='cover'?'cover':'contain')};t.onerror=()=>go(i+1);t.src=list[i]})(0)})();
+/* photo: card takes the photo's own shape (between square and 3:2), no blur */
+(function(){const list=[...new Set([CONFIG.photo,'img1.jpg','img1.jpeg','img1.png','img1.webp','img1.JPG','img1.JPEG','img1.PNG','pic1.jpg','photo.jpg'])],pic=$('#pic');
+ (function go(i){if(i>=list.length)return;const t=new Image();t.onload=()=>{pic.src=list[i];pic.style.objectPosition=CONFIG.photoFocus;pic.hidden=false;
+  $('#prof').style.aspectRatio=Math.min(1.5,Math.max(1,t.naturalWidth/t.naturalHeight)).toFixed(3)};t.onerror=()=>go(i+1);t.src=list[i]})(0)})();
 
 /* ===== logic gate game: Y = (A XOR B) AND C ===== */
 const sw=$$('.sw'),st=[0,0,0],prof=$('#prof'),lab=$('.lab');let solved=false;
@@ -434,14 +446,33 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!calm){
 let tx=0;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)openLb(cur+(d<0?1:-1))});
 
-/* visit counter (free public counter services; counts a browser once per 24h) */
+/* view counter: counts up from 0 (free public counter services; a browser counts once per 24h) */
+function countUp(n){const el=$('#vn');$('#vc').hidden=false;el.textContent='0';const t0=performance.now();
+ (function f(t){const p=Math.min(1,(t-t0)/1300);el.textContent=Math.round(n*(1-Math.pow(1-p,4))).toLocaleString();if(p<1)requestAnimationFrame(f)})(t0)}
 (async()=>{
  const NS='namonarayanan-portfolio',KEY='visits';let last=0;try{last=+localStorage.getItem('vt')||0}catch(e){}
  const hit=Date.now()-last>864e5;
  const apis=[['https://abacus.jasoncameron.dev/'+(hit?'hit':'get')+'/'+NS+'/'+KEY,j=>j.value],['https://api.counterapi.dev/v1/'+NS+'/'+KEY+'/'+(hit?'up':''),j=>j.count]];
  for(const [u,pick] of apis){try{const r=await fetch(u);if(!r.ok)continue;const n=pick(await r.json());
-  if(typeof n==='number'){$('#vn').textContent=n.toLocaleString();$('#vc').hidden=false;if(hit)try{localStorage.setItem('vt',Date.now())}catch(e){}return}}catch(e){}}
+  if(typeof n==='number'){if(hit)try{localStorage.setItem('vt',Date.now())}catch(e){}setTimeout(()=>countUp(n),root.classList.contains('wait')?1800:0);return}}catch(e){}}
 })();
+
+/* click ripple (all devices) */
+if(!calm)addEventListener('pointerdown',e=>{if(e.target.closest('input,textarea'))return;const r=document.createElement('i');r.className='rpl';r.style.left=e.clientX+'px';r.style.top=e.clientY+'px';document.body.appendChild(r);setTimeout(()=>r.remove(),700)});
+
+/* mouse only: following ring + magnetic buttons */
+if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!calm){
+ const ring=document.createElement('div');ring.id='cur';document.body.appendChild(ring);
+ let x=0,y=0,rx=0,ry=0,on=false;
+ const loop=()=>{rx+=(x-rx)*.18;ry+=(y-ry)*.18;ring.style.transform='translate('+(rx-17)+'px,'+(ry-17)+'px)';requestAnimationFrame(loop)};
+ addEventListener('pointermove',e=>{x=e.clientX;y=e.clientY;if(!on){on=true;rx=x;ry=y;loop()}ring.classList.add('show');
+  ring.classList.toggle('big',!!(e.target.closest&&e.target.closest('a,button,.sw,.cert')))},{passive:true});
+ document.addEventListener('pointerleave',()=>ring.classList.remove('show'));
+ addEventListener('pointerdown',()=>ring.classList.add('dn'));addEventListener('pointerup',()=>ring.classList.remove('dn'));
+ $$('.btn,.mini,.ib').forEach(b=>{
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();b.style.setProperty('--bx',((e.clientX-r.left-r.width/2)*.22).toFixed(1)+'px');b.style.setProperty('--by',((e.clientY-r.top-r.height/2)*.22).toFixed(1)+'px')});
+  b.addEventListener('pointerleave',()=>{b.style.removeProperty('--bx');b.style.removeProperty('--by')})});
+}
 </script>
 </body>
 </html>
