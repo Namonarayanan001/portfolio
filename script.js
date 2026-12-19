@@ -1,6 +1,6 @@
 /* ===== EDIT THESE ===== */
 const CONFIG={
- photo:"pic1.jpg",          // your photo, same folder as index.html
+ photo:"img1.jpg",          // your photo, same folder as index.html
  resumeUrl:"resume.pdf",
  github:"",                 // https://github.com/yourname
  linkedin:"",               // https://linkedin.com/in/yourname
@@ -57,7 +57,7 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 $$('.rv').forEach(e=>io.observe(e));
 
 /* photo: tries your file name, then common variants */
-(function(){const list=[...new Set([CONFIG.photo,'pic1.jpg','pic1.jpeg','pic1.png','pic1.webp','photo.jpg','photo.png'])],pic=$('#pic');
+(function(){const list=[...new Set([CONFIG.photo,'img1.jpg','img1.jpeg','img1.png','img1.webp','img1.JPG','img1.JPEG','img1.PNG','pic1.jpg','photo.jpg'])],pic=$('#pic');
  (function go(i){if(i>=list.length)return;const t=new Image();t.onload=()=>{pic.src=list[i];pic.hidden=false};t.onerror=()=>go(i+1);t.src=list[i]})(0)})();
 
 /* ===== logic gate game: Y = (A XOR B) AND C ===== */
