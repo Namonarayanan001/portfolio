@@ -6,7 +6,7 @@
 <title>Namonarayanan K | ECE Student & Cloud Computing Enthusiast</title>
 <meta name="description" content="Projects, skills and certificates of Namonarayanan K. Open to cloud computing internships.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0b0c'/%3E%3Ctext x='32' y='42' font-family='Arial' font-size='26' font-weight='bold' text-anchor='middle' fill='%23c6f432'%3ENK%3C/text%3E%3C/svg%3E">
-<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');document.documentElement.dataset.theme=t||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark')}catch(e){}try{if(!sessionStorage.getItem('seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){var R=document.documentElement;R.classList.add('intro','wait');setTimeout(function(){R.classList.remove('intro','wait')},6000)}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -150,9 +150,30 @@ footer{padding:2rem 0 3rem;color:var(--mu);font-size:.9rem}
 .pb .chips{margin:1.2rem 0 1.8rem}.pb p{margin-bottom:.2rem}
 .pj:before{content:"";position:absolute;inset:0 -1rem;border-radius:1.2rem;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--acc) 9%,transparent),transparent 65%)}
 .pj:hover:before{opacity:1}
+
+/* photo fit */
+.pm .bgp{filter:blur(26px) brightness(.75);transform:scale(1.3)}
+.pm:not(.contain) .bgp{display:none}
+.pm.contain #pic{object-fit:contain;object-position:center}
+/* counter */
+footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+#vc{display:inline-flex;align-items:center;gap:.5rem}#vc svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#vc b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+/* intro */
+html.wait{overflow:hidden}html.wait .hin,html.wait .ln span{animation-play-state:paused}
+#intro{display:none;position:fixed;inset:0;z-index:200;place-items:center;cursor:pointer}html.intro #intro{display:grid}
+.ip{position:absolute;left:0;right:0;height:50.5%;background:var(--bg);transition:transform 1s var(--e)}.ip.top{top:0}.ip.bot{bottom:0}
+.ic{position:relative;display:grid;justify-items:center;gap:1rem;transition:opacity .4s,transform .8s var(--e)}
+.ic svg{width:min(18rem,70vw);height:auto;overflow:visible}
+#iw{fill:none;stroke:var(--wl);stroke-width:3;stroke-linecap:round;stroke-dasharray:190;stroke-dashoffset:190;animation:draw 1.5s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#il{fill:var(--s2);stroke:var(--line);stroke-width:2;transition:fill .3s,filter .3s}
+.lit #il{fill:var(--acc);stroke:var(--acc);filter:drop-shadow(0 0 10px var(--acc))}
+#in{font-size:1.1rem;font-variant-numeric:tabular-nums;color:var(--mu);letter-spacing:.05em}
+#intro.go .ic{opacity:0;transform:scale(.9)}#intro.go .top{transform:translateY(-101%)}#intro.go .bot{transform:translateY(101%)}
 </style>
 </head>
 <body>
+<div id="intro" aria-hidden="true"><div class="ip top"></div><div class="ip bot"></div><div class="ic"><svg viewBox="0 0 260 40"><path id="iw" d="M8 20H196"/><circle id="il" cx="228" cy="20" r="11"/></svg><span id="in">0%</span></div></div>
 <div id="bar"></div>
 <header id="hd"><nav>
  <a class="logo" href="#top"><i>NK</i><span>Namonarayanan K</span></a>
@@ -174,7 +195,7 @@ footer{padding:2rem 0 3rem;color:var(--mu);font-size:.9rem}
 
  <div class="lab hin" style="--d:.4s">
   <div class="prof locked" id="prof">
-   <div class="pm"><img id="pic" alt="Namonarayanan K" hidden></div>
+   <div class="pm" id="pm"><img id="pic2" class="bgp" alt="" aria-hidden="true" hidden><img id="pic" alt="Namonarayanan K" hidden></div>
    <div class="lock"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div>
   </div>
   <div class="game">
@@ -265,13 +286,22 @@ footer{padding:2rem 0 3rem;color:var(--mu);font-size:.9rem}
  </div>
 </div></section>
 </main>
-<footer class="wrap">&copy; <span id="yr"></span> Namonarayanan K</footer>
+<footer class="wrap"><span>&copy; <span id="yr"></span> Namonarayanan K</span><span id="vc" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b id="vn">0</b> visits</span></footer>
 
 <div id="lb" role="dialog" aria-label="Certificate preview"><button id="lbx" aria-label="Close">&#10005;</button><button id="lbp" class="nv" aria-label="Previous">&#8249;</button><button id="lbn" class="nv r" aria-label="Next">&#8250;</button><img alt=""><p id="lbc"></p></div>
 <script>
+/* intro: wire draws, LED lights, panels open */
+(function(){const R=document.documentElement,el=document.getElementById('intro');if(!R.classList.contains('intro'))return;
+ const n=document.getElementById('in');let d=false;
+ function done(){if(d)return;d=true;n.textContent='100%';el.classList.add('lit');setTimeout(()=>{el.classList.add('go');setTimeout(()=>R.classList.remove('wait'),450);setTimeout(()=>{R.classList.remove('intro');el.remove()},1150);try{sessionStorage.setItem('seen',1)}catch(e){}},350)}
+ const t0=performance.now();
+ (function tick(t){if(d)return;const p=Math.min(1,(t-t0)/1500);n.textContent=Math.round(p*100)+'%';p<1?requestAnimationFrame(tick):done()})(t0);
+ el.onclick=done;
+})();
 /* ===== EDIT THESE ===== */
 const CONFIG={
  photo:"img1.jpg",          // your photo, same folder as index.html
+ photoFit:"contain",        // "contain" shows the whole photo, "cover" fills the card and crops
  resumeUrl:"resume.pdf",
  github:"",                 // https://github.com/yourname
  linkedin:"",               // https://linkedin.com/in/yourname
@@ -328,8 +358,8 @@ const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.targ
 $$('.rv').forEach(e=>io.observe(e));
 
 /* photo: tries your file name, then common variants */
-(function(){const list=[...new Set([CONFIG.photo,'img1.jpg','img1.jpeg','img1.png','img1.webp','img1.JPG','img1.JPEG','img1.PNG','pic1.jpg','photo.jpg'])],pic=$('#pic');
- (function go(i){if(i>=list.length)return;const t=new Image();t.onload=()=>{pic.src=list[i];pic.hidden=false};t.onerror=()=>go(i+1);t.src=list[i]})(0)})();
+(function(){const list=[...new Set([CONFIG.photo,'img1.jpg','img1.jpeg','img1.png','img1.webp','img1.JPG','img1.JPEG','img1.PNG','pic1.jpg','photo.jpg'])],pic=$('#pic'),bgp=$('#pic2');
+ (function go(i){if(i>=list.length)return;const t=new Image();t.onload=()=>{pic.src=bgp.src=list[i];pic.hidden=bgp.hidden=false;$('#pm').classList.add(CONFIG.photoFit==='cover'?'cover':'contain')};t.onerror=()=>go(i+1);t.src=list[i]})(0)})();
 
 /* ===== logic gate game: Y = (A XOR B) AND C ===== */
 const sw=$$('.sw'),st=[0,0,0],prof=$('#prof'),lab=$('.lab');let solved=false;
@@ -403,6 +433,15 @@ if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!calm){
 /* swipe in certificate preview */
 let tx=0;lb.addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)openLb(cur+(d<0?1:-1))});
+
+/* visit counter (free public counter services; counts a browser once per 24h) */
+(async()=>{
+ const NS='namonarayanan-portfolio',KEY='visits';let last=0;try{last=+localStorage.getItem('vt')||0}catch(e){}
+ const hit=Date.now()-last>864e5;
+ const apis=[['https://abacus.jasoncameron.dev/'+(hit?'hit':'get')+'/'+NS+'/'+KEY,j=>j.value],['https://api.counterapi.dev/v1/'+NS+'/'+KEY+'/'+(hit?'up':''),j=>j.count]];
+ for(const [u,pick] of apis){try{const r=await fetch(u);if(!r.ok)continue;const n=pick(await r.json());
+  if(typeof n==='number'){$('#vn').textContent=n.toLocaleString();$('#vc').hidden=false;if(hit)try{localStorage.setItem('vt',Date.now())}catch(e){}return}}catch(e){}}
+})();
 </script>
 </body>
 </html>
