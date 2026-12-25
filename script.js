@@ -292,25 +292,18 @@ const demo=document.createElement('div');demo.className='sg';
   out.textContent='Message: '+new TextDecoder().decode(new Uint8Array(byte(0)).map((_,i)=>byte(i+1)))};
 })();
 
-/* files uploaded next to index.html (names must match GitHub exactly) */
-const DOCS={'rfid-attendance':'MINI PROJECT FINAL REPORT (1) (AutoRecovered).docx','steganography':'MINI PROJECT FINAL REPORT (2).docx','heat-detection':'Smart_Heat_Detection_System_Report.docx'};
-const BASE_PAPER='stegno.docx',PPT='milkcan.pptx';
-const fileUrl=n=>new URL(encodeURIComponent(n),location.href.split('#')[0]).href;
-const online=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname);
-const office=(n,mode)=>online?'https://view.officeapps.live.com/op/'+mode+'.aspx?src='+encodeURIComponent(fileUrl(n)):fileUrl(n);
-const frame=n=>(online?'<iframe class="view" title="'+n+'" src="'+office(n,'embed')+'"></iframe>':'<p>The preview works on the published site.</p>')+'<p><a class="btn" href="'+fileUrl(n)+'">Download file</a></p>';
+/* reports, slides and base paper are page images in pages/<name>/, so they scroll instead of downloading */
+const PAGES={'milk-can':8,'heat-detection':13,'rfid-attendance':17,'steganography':32,'base-paper':6};
+const reader=(id,label)=>'<p class="rc">'+PAGES[id]+' pages. Scroll to read.</p><div class="reader" tabindex="0" role="region" aria-label="'+label+'">'+Array.from({length:PAGES[id]},(_,i)=>'<img loading="lazy" src="pages/'+id+'/'+(i+1)+'.jpg" width="1200" height="'+(id==='milk-can'?675:1698)+'" alt="'+label+', page '+(i+1)+'">').join('')+'</div>';
 function split(it){
  const d=PX[it.id],h=(t,b)=>'<h2>'+t+'</h2>'+b,info=it.parts.filter(p=>p[0]!=='What I learned').map(([t,b])=>h(t,list(b))).join('');
  const head='<p class="eb">'+d[0]+' · '+it.status+'</p><h1>'+it.title+'</h1><p class="lede">'+it.lede+'</p>';
  if(it.id==='civicaid')return head+'<div class="split"><div class="side">'+info+'</div><div class="side"><h2>Status</h2><p>Learning.</p></div></div>';
- let left;
- if(DOCS[it.id])left=frame(DOCS[it.id]);
- else left='<div class="deck">'+[['SIH 2026',it.title]].concat(it.parts.filter(p=>p[0]!=='What I learned')).map(([t,b],i)=>'<div class="slide"'+(i?' hidden':'')+'><h3>'+t+'</h3>'+list(b)+'</div>').join('')+'<div class="nv"><button type="button" class="btn" data-s="-1">Previous</button><span></span><button type="button" class="btn" data-s="1">Next</button></div></div>';
- const right=(DOCS[it.id]?info:h('About',list(it.lede))+h('My role','<p>Team leader of our Smart India Hackathon team.</p>'))+h('What I learned',list(d[2]))+(it.id==='steganography'?h('Reference','<p><a class="paper" href="'+office(BASE_PAPER,'view')+'" target="_blank" rel="noopener">Base paper</a></p>'):'');
+ if(!PAGES[it.id])return head+'<div class="split"><div>'+info+'</div></div>';
+ const left=reader(it.id,it.title+(it.id==='milk-can'?' presentation':' report'));
+ const right=info+(it.id==='milk-can'?h('My role','<p>Team leader of our Smart India Hackathon team.</p>'):'')+h('What I learned',list(d[2]))+(it.id==='steganography'?h('Reference','<p><a class="btn" href="#/paper/base">Read the base paper</a></p>'):'');
  return head+'<div class="split"><div>'+left+'</div><div class="side">'+right+'</div></div>';
 }
-function deck(){const s=[...page.querySelectorAll('.slide')];if(!s.length)return;let n=0;const c=page.querySelector('.nv span'),show=k=>{n=(k+s.length)%s.length;s.forEach((e,i)=>e.hidden=i!==n);c.textContent=(n+1)+' / '+s.length};
- page.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>show(n+ +b.dataset.s));show(0)}
 /* detail pages: #/project/id and #/certificate/number */
 const page=$('#page'),main=$('#main'),title=document.title;let homeY=0;
 const list=a=>Array.isArray(a)?'<ul>'+a.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'<p>'+a+'</p>';
@@ -318,16 +311,18 @@ const jump=y=>scrollTo({top:y,behavior:'instant'});
 function pn(type,i,L,key){const a=L[(i-1+L.length)%L.length],b=L[(i+1)%L.length];
  return '<div class="pn"><a href="#/'+type+'/'+key(a,(i-1+L.length)%L.length)+'">&larr; '+a.title+'</a><a style="text-align:right" href="#/'+type+'/'+key(b,(i+1)%L.length)+'">'+b.title+' &rarr;</a></div>'}
 function route(){
- const m=location.hash.match(/^#\/(project|certificate)\/(.+)$/);
+ const m=location.hash.match(/^#\/(project|certificate|paper)\/(.+)$/);
  if(!m){if(page.hidden)return;page.hidden=true;main.hidden=false;document.title=title;
   const t=location.hash.length>1&&document.getElementById(location.hash.slice(1));
   t?t.scrollIntoView({behavior:'instant'}):jump(homeY);return}
+ if(m[1]==='paper'){if(page.hidden)homeY=scrollY;
+  page.innerHTML='<a class="back" href="#/project/steganography">&larr; Back to Image Steganography</a><h1>Base paper</h1><div class="solo">'+reader('base-paper','Base paper')+'</div>';
+  main.hidden=true;page.hidden=false;document.title='Base paper | Namonarayanan K';hd.classList.remove('hide');jump(0);return}
  const isP=m[1]==='project',i=isP?PJ.findIndex(p=>p.id===m[2]):+m[2]-1,it=(isP?PJ:certs)[i];
  if(!it){location.hash='';return}
  if(page.hidden)homeY=scrollY;
  const back='<a class="back" href="#'+(isP?'projects':'certificates')+'">&larr; All '+(isP?'projects':'certificates')+'</a>';
- if(isP){page.innerHTML=back+split(it)+pn('project',i,PJ,a=>a.id);deck();
-  if(it.id==='milk-can'){const k=page.querySelector('.deck');if(online)fetch(fileUrl(PPT),{method:'HEAD'}).then(r=>{if(r.ok&&k.isConnected)k.innerHTML=frame(PPT)}).catch(()=>{})}
+ if(isP){page.innerHTML=back+split(it)+pn('project',i,PJ,a=>a.id);
   if(it.demo){const x=document.createElement('div');x.innerHTML='<h2>Try it</h2>';x.appendChild(demo);page.querySelector('.side').appendChild(x)}}
  else{page.innerHTML=back+'<div class="dl"><div class="shot">Loading…</div><div><p class="eb">'+it.cat+'</p><h1>'+it.title+'</h1><h2>About</h2><p>'+it.about+'</p><h2>What I learned</h2>'+list(it.learned)+'</div></div>'+pn('certificate',i,certs,(a,n)=>n+1);
   const box=page.querySelector('.shot');
