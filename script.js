@@ -294,7 +294,7 @@ const demo=document.createElement('div');demo.className='sg';
 
 /* reports, slides and base paper are page images in pages/<name>/, so they scroll instead of downloading */
 const PAGES={'milk-can':8,'heat-detection':13,'rfid-attendance':17,'steganography':32,'base-paper':6};
-const reader=(id,label)=>'<p class="rc">'+PAGES[id]+' pages. Scroll to read.</p><div class="reader" tabindex="0" role="region" aria-label="'+label+'">'+Array.from({length:PAGES[id]},(_,i)=>'<img loading="lazy" src="pages/'+id+'/'+(i+1)+'.jpg" width="1200" height="'+(id==='milk-can'?675:1698)+'" alt="'+label+', page '+(i+1)+'">').join('')+'</div>';
+const reader=(id,label)=>'<p class="rc">'+PAGES[id]+' pages. Scroll to read.</p><div class="reader" tabindex="0" role="region" aria-label="'+label+'">'+Array.from({length:PAGES[id]},(_,i)=>'<img loading="lazy" src="'+id+'-'+(i+1)+'.jpg" width="1200" height="'+(id==='milk-can'?675:1698)+'" alt="'+label+', page '+(i+1)+'">').join('')+'</div>';
 function split(it){
  const d=PX[it.id],h=(t,b)=>'<h2>'+t+'</h2>'+b,info=it.parts.filter(p=>p[0]!=='What I learned').map(([t,b])=>h(t,list(b))).join('');
  const head='<p class="eb">'+d[0]+' · '+it.status+'</p><h1>'+it.title+'</h1><p class="lede">'+it.lede+'</p>';
