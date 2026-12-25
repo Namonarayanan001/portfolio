@@ -11,7 +11,7 @@ document.documentElement.classList.add('js');try{var t=localStorage.getItem('the
 const PX={"milk-can": ["2026", "Low-cost cooling wrap for a farmer’s existing milk can.", ["As team leader, I learned to split work by each member’s strength and track it.", "Listening to every idea before deciding helped us move from a new can to a retrofit wrap.", "Explaining the problem clearly matters as much as building the solution."]], "heat-detection": ["May 2026", "Buzzer warning when temperature leaves a safe window.", ["How an NTC thermistor turns temperature into a voltage.", "Building a window detector with LM324 comparators.", "Making an intermittent alarm with the CD4093, without a microcontroller."]], "rfid-attendance": ["May 2026", "Contactless attendance using RFID tags and NodeMCU.", ["Interfacing the MFRC522 reader with an ESP8266 NodeMCU.", "Sending card data over Wi-Fi and recording it digitally.", "Testing and debugging hardware and code together."]], "steganography": ["November 2026", "Hiding secret text inside images with DCT, DWT, DST and DFT.", ["How transform-domain embedding works in MATLAB.", "Comparing methods using image quality measures such as PSNR.", "Reading a research paper and relating it to our own work."]], "civicaid": ["2026", "Helps people find welfare schemes. Currently learning.", []]};
 /* ===== EDIT THESE ===== */
 const CONFIG={
- photo:"img1.jpg",          // your photo, same folder as index.html
+ photo:"image.png",          // your photo, same folder as index.html
  photoFocus:"50% 15%",      // which part stays visible if the photo is cropped, e.g. "50% 0%" = top
  resumeUrl:"resume.pdf",
  instagram:"https://www.instagram.com/_.namo_28/",              // https://instagram.com/yourname
@@ -19,6 +19,10 @@ const CONFIG={
  email:"namo15048@gmail.com",
  certificates:[
   /* src = image file, title = name shown, about = short note, learned = 3 points */
+  {src:"i_tech.jpg",title:"i-Tech",cat:"Programming",about:"Certificate from i-Tech.",learned:["Details will be added soon."]},
+  {src:"microsoft club.jpg",title:"Microsoft Club",cat:"Industry",about:"Certificate from Microsoft Club.",learned:["Details will be added soon."]},
+  {src:"symposium1.jpg",title:"Symposium 1",cat:"Industry",about:"Certificate from Symposium 1.",learned:["Details will be added soon."]},
+  {src:"symposium2.jpg",title:"Symposium 2",cat:"Industry",about:"Certificate from Symposium 2.",learned:["Details will be added soon."]},
   {src:"BHARATH_IV.jpg",title:"Industrial Visit, BSNL",cat:"Industry",about:"An industrial visit to BSNL to see how telecom concepts from class are used in a working organisation.",learned:["How a telecom network is organised","Where communication theory meets real equipment","How engineers keep a service running"]},
   {src:"IOT4.0.jpg",title:"IoT and Industry 4.0",cat:"IoT",about:"An introduction to connected devices in modern industry.",learned:["What Industry 4.0 means","How sensors feed data to software","Why connected machines help monitoring"]},
   {src:"IOT.jpg",title:"Internet of Things",cat:"IoT",about:"The basics of building systems where devices sense and share data.",learned:["Sensor, controller and network roles","How devices communicate","Where IoT is applied"]},
@@ -288,15 +292,21 @@ const demo=document.createElement('div');demo.className='sg';
   out.textContent='Message: '+new TextDecoder().decode(new Uint8Array(byte(0)).map((_,i)=>byte(i+1)))};
 })();
 
-const PG={"heat-detection": ["reports/heat-detection-01.jpg", "reports/heat-detection-02.jpg", "reports/heat-detection-03.jpg", "reports/heat-detection-04.jpg", "reports/heat-detection-05.jpg", "reports/heat-detection-06.jpg", "reports/heat-detection-07.jpg", "reports/heat-detection-08.jpg", "reports/heat-detection-09.jpg", "reports/heat-detection-10.jpg", "reports/heat-detection-11.jpg", "reports/heat-detection-12.jpg", "reports/heat-detection-13.jpg"], "rfid-attendance": ["reports/rfid-attendance-01.jpg", "reports/rfid-attendance-02.jpg", "reports/rfid-attendance-03.jpg", "reports/rfid-attendance-04.jpg", "reports/rfid-attendance-05.jpg", "reports/rfid-attendance-06.jpg", "reports/rfid-attendance-07.jpg", "reports/rfid-attendance-08.jpg", "reports/rfid-attendance-09.jpg", "reports/rfid-attendance-10.jpg", "reports/rfid-attendance-11.jpg", "reports/rfid-attendance-12.jpg", "reports/rfid-attendance-13.jpg", "reports/rfid-attendance-14.jpg", "reports/rfid-attendance-15.jpg", "reports/rfid-attendance-16.jpg", "reports/rfid-attendance-17.jpg"], "steganography": ["reports/steganography-01.jpg", "reports/steganography-02.jpg", "reports/steganography-03.jpg", "reports/steganography-04.jpg", "reports/steganography-05.jpg", "reports/steganography-06.jpg", "reports/steganography-07.jpg", "reports/steganography-08.jpg", "reports/steganography-09.jpg", "reports/steganography-10.jpg", "reports/steganography-11.jpg", "reports/steganography-12.jpg", "reports/steganography-13.jpg", "reports/steganography-14.jpg", "reports/steganography-15.jpg", "reports/steganography-16.jpg", "reports/steganography-17.jpg", "reports/steganography-18.jpg", "reports/steganography-19.jpg", "reports/steganography-20.jpg", "reports/steganography-21.jpg", "reports/steganography-22.jpg", "reports/steganography-23.jpg", "reports/steganography-24.jpg", "reports/steganography-25.jpg", "reports/steganography-26.jpg", "reports/steganography-27.jpg", "reports/steganography-28.jpg", "reports/steganography-29.jpg", "reports/steganography-30.jpg", "reports/steganography-31.jpg", "reports/steganography-32.jpg"]};
+/* files uploaded next to index.html (names must match GitHub exactly) */
+const DOCS={'rfid-attendance':'MINI PROJECT FINAL REPORT (1) (AutoRecovered).docx','steganography':'MINI PROJECT FINAL REPORT (2).docx','heat-detection':'Smart_Heat_Detection_System_Report.docx'};
+const BASE_PAPER='stegno.docx',PPT='milkcan.pptx';
+const fileUrl=n=>new URL(encodeURIComponent(n),location.href.split('#')[0]).href;
+const online=/^https?:$/.test(location.protocol)&&!/^(localhost|127\.)/.test(location.hostname);
+const office=(n,mode)=>online?'https://view.officeapps.live.com/op/'+mode+'.aspx?src='+encodeURIComponent(fileUrl(n)):fileUrl(n);
+const frame=n=>(online?'<iframe class="view" title="'+n+'" src="'+office(n,'embed')+'"></iframe>':'<p>The preview works on the published site.</p>')+'<p><a class="btn" href="'+fileUrl(n)+'">Download file</a></p>';
 function split(it){
  const d=PX[it.id],h=(t,b)=>'<h2>'+t+'</h2>'+b,info=it.parts.filter(p=>p[0]!=='What I learned').map(([t,b])=>h(t,list(b))).join('');
  const head='<p class="eb">'+d[0]+' · '+it.status+'</p><h1>'+it.title+'</h1><p class="lede">'+it.lede+'</p>';
  if(it.id==='civicaid')return head+'<div class="split"><div class="side">'+info+'</div><div class="side"><h2>Status</h2><p>Learning.</p></div></div>';
  let left;
- if(PG[it.id])left='<div class="view" tabindex="0" aria-label="Project report">'+PG[it.id].map((u,i)=>'<img loading="lazy" src="'+u+'" alt="Report page '+(i+1)+'">').join('')+'</div><p><a class="btn" href="reports/'+it.id+'.pdf" target="_blank" rel="noopener">Open full report</a></p>';
+ if(DOCS[it.id])left=frame(DOCS[it.id]);
  else left='<div class="deck">'+[['SIH 2026',it.title]].concat(it.parts.filter(p=>p[0]!=='What I learned')).map(([t,b],i)=>'<div class="slide"'+(i?' hidden':'')+'><h3>'+t+'</h3>'+list(b)+'</div>').join('')+'<div class="nv"><button type="button" class="btn" data-s="-1">Previous</button><span></span><button type="button" class="btn" data-s="1">Next</button></div></div>';
- const right=(PG[it.id]?info:h('About',list(it.lede))+h('My role','<p>Team leader of our Smart India Hackathon team.</p>'))+h('What I learned',list(d[2]))+(it.id==='steganography'?h('Reference','<p><a class="paper" href="reports/base-paper.pdf" target="_blank" rel="noopener">Base paper</a></p>'):'');
+ const right=(DOCS[it.id]?info:h('About',list(it.lede))+h('My role','<p>Team leader of our Smart India Hackathon team.</p>'))+h('What I learned',list(d[2]))+(it.id==='steganography'?h('Reference','<p><a class="paper" href="'+office(BASE_PAPER,'view')+'" target="_blank" rel="noopener">Base paper</a></p>'):'');
  return head+'<div class="split"><div>'+left+'</div><div class="side">'+right+'</div></div>';
 }
 function deck(){const s=[...page.querySelectorAll('.slide')];if(!s.length)return;let n=0;const c=page.querySelector('.nv span'),show=k=>{n=(k+s.length)%s.length;s.forEach((e,i)=>e.hidden=i!==n);c.textContent=(n+1)+' / '+s.length};
@@ -317,6 +327,7 @@ function route(){
  if(page.hidden)homeY=scrollY;
  const back='<a class="back" href="#'+(isP?'projects':'certificates')+'">&larr; All '+(isP?'projects':'certificates')+'</a>';
  if(isP){page.innerHTML=back+split(it)+pn('project',i,PJ,a=>a.id);deck();
+  if(it.id==='milk-can'){const k=page.querySelector('.deck');if(online)fetch(fileUrl(PPT),{method:'HEAD'}).then(r=>{if(r.ok&&k.isConnected)k.innerHTML=frame(PPT)}).catch(()=>{})}
   if(it.demo){const x=document.createElement('div');x.innerHTML='<h2>Try it</h2>';x.appendChild(demo);page.querySelector('.side').appendChild(x)}}
  else{page.innerHTML=back+'<div class="dl"><div class="shot">Loading…</div><div><p class="eb">'+it.cat+'</p><h1>'+it.title+'</h1><h2>About</h2><p>'+it.about+'</p><h2>What I learned</h2>'+list(it.learned)+'</div></div>'+pn('certificate',i,certs,(a,n)=>n+1);
   const box=page.querySelector('.shot');
